@@ -1,0 +1,20 @@
+.about-section {
+    color: black; /* Change text color to black */
+    background: url('../../../../public/Imgs/car8.jpg') no-repeat center center/cover;
+    text-align: center;
+    padding: 60px 20px; /* Add padding to make it more readable */
+}
+
+.content-section-1{
+    text-align: center;
+    color: black;
+    background: white; /* Ensure background is white for readability */
+    padding: 20px;
+}
+
+.content-section-{
+    text-align: justify;
+    color: black;
+    background: white; /* Ensure background is white for readability */
+    padding: 20px;
+}

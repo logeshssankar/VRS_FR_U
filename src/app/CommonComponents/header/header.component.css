@@ -1,0 +1,159 @@
+.navbar-brand{
+    font-family: 'Playfair Display', serif;
+}
+    /* .navbar-brand::before {
+        content: url('../../../../public/Imgs/logo.png');  
+        display: flex;
+        width: 24px;
+        height: 24px;
+        margin-right: 8px;
+    } */
+    /* .dropdown {
+        background-color: white;
+        color: #118B50;  
+        border: 2px solid #118B50;  
+        border-radius: 5px; 
+        padding: 5px 15px;  
+    }*/
+    
+    .dropdown:hover .dropdown-menu{
+        background-color: white; 
+        color: #118b50;
+        display: block;
+    }   
+    /* .hamburger-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 10px;
+}
+
+.hamburger-btn span {
+    display: block;
+    width: 30px;
+    height: 3px;
+    background: gray;
+    border-radius: 3px;
+}
+.hamburger-btn span{
+    display: block;
+    background-color: #118b50;
+    
+} */
+/* second code
+.hamburger-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 10px;
+    transition: background-color 0.1s ease;
+}
+
+.hamburger-btn span {
+    display: block;
+    width: 30px;
+    height: 3px;
+    background: gray;
+    border-radius: 3px;
+    transition: background-color 0.1s ease;
+}
+
+.hamburger-btn:hover span {
+    background: #118b50;
+}
+
+
+.hamburger-btn:active span, 
+.hamburger-btn:focus span {
+    background: red;
+}
+
+
+.hamburger-btn:focus:not(:focus-visible) span {
+    background: gray; 
+*/
+/* Hamburger Button Styling */
+/* Hamburger Button Styling */
+/* Hamburger Button Styling */
+/* Hamburger Button Styling */
+.hamburger-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 10px;
+    position: relative;
+}
+
+.hamburger-btn span {
+    display: block;
+    width: 30px;
+    height: 3px;
+    background: gray;
+    border-radius: 3px;
+    transition: background-color 0.3s ease;
+}
+
+/* Change color on hover */
+.hamburger-btn:hover span {
+    background: #118b50;
+}
+
+/* Dropdown Menu Styling */
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+/* Fixed width and proper alignment */
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 40px; /* Align with navbar */
+    right: 0; /* Align to the right */
+    width: 250px; /* Fixed width for menu */
+    background: white;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    border-radius: 5px;
+    padding: 0;
+    list-style: none;
+}
+
+/* Show dropdown only on hover */
+.dropdown:hover .dropdown-menu {
+    display: block;
+}
+
+/* Menu item styling */
+.dropdown-menu li {
+    padding: 10px;
+    cursor: pointer;
+    border-bottom: 1px solid #ddd;
+}
+
+/* Styling for dropdown links */
+.dropdown-menu li a {
+    color: black;
+    text-decoration: none;
+    display: block;
+    padding: 10px;
+}
+
+/* Hover effect */
+.dropdown-menu li:hover {
+    background: #f1f1f1;
+}
+
+
+
+
+
+
