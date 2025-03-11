@@ -1,0 +1,94 @@
+.a1 {
+  background: url('../../../../public/Imgs/bike4.jpg') no-repeat center center/cover;
+  margin: 0;
+  padding: 0.5px;
+  text-align: center;
+  font-family: Arial, sans-serif;
+  backdrop-filter: blur(10px); /* Move blur effect here */
+}
+
+.signup-title {
+  text-align: center;
+  font-size: 24px;
+  color: #fff;
+  margin-bottom: 20px;
+}
+
+.signup-form {
+  max-width: 400px;
+  margin: 50px auto;
+  padding: 40px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+  backdrop-filter: none; /* Remove blur from form */
+}
+
+.signup-form:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 5px;
+  color: #fff; /* Keep text clear */
+}
+
+.form-group input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 16px;
+  background: rgba(255, 255, 255, 0.8);
+  color: #333;
+  transition: border-color 0.3s;
+}
+
+.form-group input:focus {
+  border-color: #118B50;
+}
+
+.btn-submit {
+  width: 100%;
+  padding: 10px;
+  background-color: #118B50;
+  border: none;
+  border-radius: 5px;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.btn-submit:hover {
+  background-color: #0e7444;
+}
+
+.account-text {
+  margin-top: 15px;
+  text-align: center;
+  font-size: 18px; /* Increased size */
+  font-weight: bold; /* Make it bold */
+  color: #fff; /* Keep contrast high */
+}
+
+.account-text a {
+  color: #118B50; /* Bright gold for visibility */
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 18px; /* Match size */
+  transition: color 0.2s ease;
+}
+
+.account-text a:hover {
+  text-decoration: underline;
+  color: #0e7444; /* Orange on hover for better effect */
+}

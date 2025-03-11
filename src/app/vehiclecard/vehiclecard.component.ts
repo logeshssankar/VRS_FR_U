@@ -1,0 +1,103 @@
+import { Component, Input, OnInit } from '@angular/core';
+import { Vehicle } from '../interface/vehicle';
+import { CommonModule } from '@angular/common';
+import { HttpClient, HttpClientModule } from '@angular/common/http';
+import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { VehicleService } from '../services/vehicle.service';
+import bootstrap from '../../main.server';
+import { CartService } from '../services/cart.service';
+
+@Component({
+  selector: 'app-vehiclecard',
+  standalone: true,
+  imports: [CommonModule, HttpClientModule, FormsModule, ReactiveFormsModule],
+  templateUrl: './vehiclecard.component.html',
+  styleUrls: ['./vehiclecard.component.css']
+})
+export class VehiclecardComponent  implements OnInit {
+
+  
+  vehicle: any;
+  cartservice: any;
+  vehicles: Vehicle[] = [];
+  updateModal: any;
+  addModal: any;
+  vehicleForm: FormGroup;
+  addVehicleForm: FormGroup;
+  selectedVehicleId: number | null = null;
+  imagePreview: string | ArrayBuffer | null = null;
+  selectedFile: File | null = null;
+  
+  constructor(private vehicleService: VehicleService, private http: HttpClient,
+    private cartService: CartService
+  ) {
+    
+    // Form for updating vehicle
+    this.vehicleForm = new FormGroup({
+      vehicleName: new FormControl('', Validators.required),
+      vehicleNumber: new FormControl('', Validators.required),
+      vehicleType: new FormControl('', Validators.required),
+      totalKm: new FormControl(0, Validators.required),
+      lastServiceKm: new FormControl(0, Validators.required),
+      previousServiceAsPerKm: new FormControl(0, Validators.required),
+      rentalPrice: new FormControl(0, Validators.required),
+      imageUrl: new FormControl('')
+    });
+    
+    // Form for adding vehicle
+    this.addVehicleForm = new FormGroup({
+      vehicleName: new FormControl('', Validators.required),
+      vehicleNumber: new FormControl('', Validators.required),
+      vehicleType: new FormControl('', Validators.required),
+      totalKm: new FormControl(0, Validators.required),
+      lastServiceKm: new FormControl(0, Validators.required),
+      previousServiceAsPerKm: new FormControl(0, Validators.required),
+      rentalPrice: new FormControl(0, Validators.required),
+      imageUrl: new FormControl('')
+    });
+  }
+
+  ngOnInit(): void {
+    this.fetchVehicles();
+    // this.updateModal = new bootstrap.Modal(document.getElementById('updateVehicleModal'));
+    // this.addModal = new bootstrap.Modal(document.getElementById('addVehicleModal'));
+  }
+
+  fetchVehicles(): void {
+    this.vehicleService.getVehicles().subscribe({
+      next: (data) => (this.vehicles = data),
+      error: (err) => console.error('Error fetching vehicles', err),
+    });
+  }
+
+  addTocart(vehicleId: number) {
+    const userId = 15; // Replace with actual logged-in user ID
+    this.cartService.addToCart(userId, vehicleId).subscribe({
+      next: (response) => {
+        console.log('Vehicle added to cart:', response);
+        alert('Vehicle added to cart successfully!');
+      },
+      error: (err) => {
+        console.error('Error adding to cart:', err);
+        alert('Failed to add vehicle to cart.');
+      },
+    });
+  }
+  openUpdateModal(vehicle: Vehicle) {
+    this.selectedVehicleId = vehicle.vehicle_id;
+    this.vehicleForm.setValue({
+      vehicleName: vehicle.vehicleName,
+      vehicleNumber: vehicle.vehicleNumber,
+      vehicleType: vehicle.vehicleType,
+      totalKm: vehicle.totalKm,
+      lastServiceKm: vehicle.lastServiceKm,
+      previousServiceAsPerKm: vehicle.previousServiceAsPerKm,
+      rentalPrice: vehicle.rentalPrice,
+      imageUrl: vehicle.imageUrl || ''
+    });
+    this.updateModal.show();
+  }
+
+  
+}
+

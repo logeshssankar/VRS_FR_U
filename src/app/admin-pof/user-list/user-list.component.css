@@ -1,0 +1,113 @@
+.user-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+.profile-card {
+    width: 500px;
+    min-height: 270px; /* Adjusted height to fit content */
+    background: #f9f5eb;
+    border-radius: 20px;
+    display: flex;
+    overflow: hidden;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+    font-family: 'Arial', sans-serif;
+    flex-direction: row;
+    align-items: stretch;
+}
+
+.profile-image-section {
+    background: #127c45;
+    width: 35%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    border-top-left-radius: 20px;
+    border-bottom-left-radius: 20px;
+}
+
+.profile-image {
+    width: 80px;
+    height: 80px;
+    /* background: url('/public/Imgs/user_logo.png'); */
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.user-id {
+    color: white;
+    font-weight: bold;
+    margin-top: 10px;
+    font-size: 14px;
+    text-align: center;
+}
+
+.profile-details {
+    padding: 15px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.profile-details p {
+    font-size: 16px;
+    font-weight: bold;
+    margin: 4px 0;
+    word-wrap: break-word; 
+}
+
+/* Ensure buttons are visible */
+.buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-start; /* Align buttons properly */
+    margin-top: 10px;
+    flex-wrap: wrap; /* Prevent overflow */
+}
+
+.delete-btn, .update-btn {
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 14px;
+    border: none;
+    cursor: pointer;
+    white-space: nowrap; /* Prevent text break */
+}
+
+.delete-btn {
+    background: red;
+    color: white;
+}
+
+.update-btn {
+    background: yellow;
+    color: black;
+}
+
+/* Responsive adjustments */
+@media (max-width: 550px) {
+    .profile-card {
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        min-height: auto;
+    }
+
+    .profile-image-section {
+        width: 100%;
+        border-radius: 20px 20px 0 0;
+    }
+
+    .buttons {
+        justify-content: center;
+        gap: 10px;
+    }
+}

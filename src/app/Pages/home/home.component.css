@@ -1,13 +1,13 @@
-.a1{
+/* .a1{ */
     /* background-color: aquamarine; */
-    text-align: center;
-    padding: 250px;
+    /* text-align: center;
+    padding: 250px; */
     /* flex:100; */
-    color: #ffff;
+    /* color: #ffff;
     background: url('../../../../public/Imgs/13645.jpg')
      no-repeat center center/cover;
 
-}
+} */
 
 /* .button{
     font-size: 25px;
@@ -52,5 +52,22 @@
 /* Click effect */
 .spin-button:active {
     transform: translateX(-50%) rotate(-5deg) scale(0.95);
+}
+
+.video {
+    position: fixed; /* Ensures video stays as a background */
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover; /* Ensures the video covers the entire screen */
+    z-index: -1; /* Keeps the video in the background */
+}
+
+.homepage {
+    position: relative; /* Keeps content above video */
+    z-index: 1;
+    text-align: center;
+    margin-top: 20vh;
 }
 

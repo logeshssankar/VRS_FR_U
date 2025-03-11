@@ -25,9 +25,9 @@
                       Services
                   </button>
                   <ul class="dropdown-menu" aria-labelledby="servicesDropdown">
-                      <li><a class="dropdown-item" href="/questions">Questions</a></li>
-                      <li><a class="dropdown-item" href="/help">Help</a></li>
-                      <li><a class="dropdown-item" href="/contactus">Contact Us</a></li>
+                      <li><a class="dropdown-item" href="/vehiclelist">Vehiclelist</a></li>
+                      <li><a class="dropdown-item" href="/cart">Cart</a></li>
+                      <li><a class="dropdown-item" href="/rentedvehicle">RentedVehicle</a></li>
                   </ul>
               </li>
           </ul>
@@ -39,16 +39,25 @@
           </form>
 
           <!-- Sign-in & Sign-up Links -->
+          <div id="auth-container">
+            <div *ngIf="!user">
           <ul class="navbar-nav ms-2 mb-2 mb-lg-0">
               <li class="nav-item">
-                  <a class="nav-link" href="/signIn">Sign in</a>
+                <a href="/signIn">Sign in</a>
               </li>
           </ul>
           <ul class="navbar-nav mx-1 mb-2 mb-lg-0">
               <li class="nav-item">
-                  <a class="nav-link" href="/signUp">Sign up</a>
+                <a href="/signUp">Sign up</a>             
               </li>
           </ul>
+          <div *ngIf="user" class="user-info">
+            <img [src]="user.image_url || 'default-user.png'" class="profile-pic">
+            <span>{{ user.user_name }}</span>
+            <button (click)="logout()">Logout</button>
+          </div>
+        </div>
+
       </div>
   </div>
   <div class="dropdown">
@@ -58,10 +67,10 @@
         <span></span>
     </button>
     <ul class="dropdown-menu">
-        <li><a href="/admin">Admin</a></li>
-        <li><a href="/card">Vehicle</a></li>
-        <li><a href="/signIn">LogOut!</a></li>
+        <li><a href="/signIn">Logout!</a></li>
+        <!-- <li><a href="/vehiclelist">Vehicle</a></li>
+        <li><a href="/userlist">User</a></li> -->
     </ul>
 </div>
 
-</nav>
+
