@@ -1,11 +1,19 @@
 import { Component } from '@angular/core';
+import { AuthService } from '../../app/services/auth.service';
+import { HeaderComponent } from "../CommonComponents/header/header.component";
 
 @Component({
   selector: 'app-user-dashboard',
-  imports: [],
   templateUrl: './user-dashboard.component.html',
-  styleUrl: './user-dashboard.component.css'
+  styleUrls: ['./user-dashboard.component.css'],
+  imports: [HeaderComponent]
 })
 export class UserDashboardComponent {
+  username: string | null = null;
 
+  constructor(private authService: AuthService) {}
+
+  // ngOnInit() {
+  //   this.username = this.authService.getCurrentUser();
+  // }
 }

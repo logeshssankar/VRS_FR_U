@@ -25,9 +25,9 @@
                       Services
                   </button>
                   <ul class="dropdown-menu" aria-labelledby="servicesDropdown">
-                      <li><a class="dropdown-item" href="/vehiclelist">Vehiclelist</a></li>
+                      <li><a class="dropdown-item" href="/vehiclecard">Vehiclelist</a></li>
                       <li><a class="dropdown-item" href="/cart">Cart</a></li>
-                      <li><a class="dropdown-item" href="/rentedvehicle">RentedVehicle</a></li>
+                      <li><a class="dropdown-item" href="/order">Your Spin</a></li>
                   </ul>
               </li>
           </ul>
@@ -67,7 +67,7 @@
         <span></span>
     </button>
     <ul class="dropdown-menu">
-        <li><a href="/signIn">Logout!</a></li>
+        <li><a (click)="logout()">Logout!</a></li>
         <!-- <li><a href="/vehiclelist">Vehicle</a></li>
         <li><a href="/userlist">User</a></li> -->
     </ul>

@@ -1,3 +1,5 @@
+<app-admin-nav></app-admin-nav>
+<h2 style="text-align: center;">User Details</h2>
 <div class="user-container">
   <div *ngFor="let user of users" class="profile-card">
     <div class="profile-image-section">
@@ -10,7 +12,7 @@
     </div>
 
     <div class="profile-details">
-      <p><strong>User Name:</strong> {{ user.user_name }}</p>
+      <p><strong>User Name:</strong> {{ user?.userName || 'N/A' }}</p>
       <p><strong>Email:</strong> {{ user.email }}</p>
       <p><strong>License Number:</strong> {{ user.license_Number }}</p>
       <p><strong>Security Deposit:</strong> {{ user.security_deposit }}</p>
@@ -28,7 +30,7 @@
   <h3>Update User</h3>
   <form [formGroup]="updateForm">
     <label>User Name:</label>
-    <input type="text" formControlName="user_name" />
+    <input type="text" formControlName="userName" />
 
     <label>Email:</label>
     <input type="email" formControlName="email" />

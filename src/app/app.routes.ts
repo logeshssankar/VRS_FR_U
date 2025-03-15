@@ -9,16 +9,18 @@ import { VehicleComponent } from './Pages/vehicle/vehicle.component';
 import { VehicleListComponent } from './admin-pof/vehicle-list/vehicle-list.component';
 import { SignupComponent } from './components/signup/signup.component';
 import { SigninComponent } from './components/signin/signin.component';
-import { AdminComponent } from './admin-pof/admin/admin.component';
+// import { AdminComponent } from './admin-pof/admin/admin.component';
 import { UserListComponent } from './admin-pof/user-list/user-list.component';
 // import { UserComponent } from './user/user.component';
 import { AdminDashboardComponent } from './admin-pof/admin-dashboard/admin-dashboard.component';
 import { CartComponent } from './cart/cart.component';
-import { RentedVehComponent } from './rented-veh/rented-veh.component';
 // import { SignupComponent } from './components/signup/signup.component';
 // import { UserDashboardComponent } from 'user-dashboard/user-dashboard.component';
 import { UserDashboardComponent } from './user-dashboard/user-dashboard.component';
 import { VehiclecardComponent } from './vehiclecard/vehiclecard.component';
+import { AdminRentedVehiclesComponent } from './admin-rented-vehicles/admin-rented-vehicles.component';
+import { AdminComponent } from './admin-pof/admin/admin.component';
+import { OrderComponent } from './order/order.component';
 
 export const routes: Routes = [
  
@@ -37,8 +39,9 @@ export const routes: Routes = [
     { path:'signIn',component:SigninComponent},
     { path:'admin-dashboard',component:AdminDashboardComponent},
     { path:'cart',component:CartComponent},
-    { path:'rentedvehicle',component:RentedVehComponent},
     { path:'user-dashboard',component:UserDashboardComponent},
-    { path:'vehiclecard',component:VehiclecardComponent}
+    { path:'vehiclecard',component:VehiclecardComponent},
+    { path:'rented-vehicles',component:AdminRentedVehiclesComponent},
+    { path:'order',component:OrderComponent}
    
 ];

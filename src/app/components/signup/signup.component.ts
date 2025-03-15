@@ -18,23 +18,21 @@ export class SignupComponent {
   constructor(private http: HttpClient, private router: Router) {}  
 
   onSignup() {
-    console.log('Username:', this.username);
-    console.log('Email:', this.email);
-    console.log('Password:', this.password);
     this.http.post('http://localhost:8080/User/signup', {
-      user_name: this.username,
+      userName: this.username,
       email: this.email,
       password: this.password
-    }).subscribe(
-      (response: any) => {
+    }).subscribe({
+      next: (response: any) => {
         console.log('Signup Success:', response);
         alert('User Registered Successfully!');
-        this.router.navigate(['/signIn']);
+        this.router.navigate(['/signIn']); 
       },
-      (error) => {
+      error: (error) => {
         console.error('Signup Failed:', error);
-        alert('Username already exists!');
+        alert(error.error?.error || 'Signup failed! Please try again.');
       }
-    );
+    });
   }
 }
+  

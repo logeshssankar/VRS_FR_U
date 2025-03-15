@@ -6,15 +6,19 @@ import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } 
 import { VehicleService } from '../services/vehicle.service';
 import bootstrap from '../../main.server';
 import { CartService } from '../services/cart.service';
+import { AuthService } from '../services/auth.service';
+import { HeaderComponent } from "../CommonComponents/header/header.component";
 
 @Component({
   selector: 'app-vehiclecard',
   standalone: true,
-  imports: [CommonModule, HttpClientModule, FormsModule, ReactiveFormsModule],
+  imports: [CommonModule, HttpClientModule, FormsModule, ReactiveFormsModule, HeaderComponent],
   templateUrl: './vehiclecard.component.html',
   styleUrls: ['./vehiclecard.component.css']
 })
 export class VehiclecardComponent  implements OnInit {
+
+  userId: number | null = null;
 
   
   vehicle: any;
@@ -27,9 +31,10 @@ export class VehiclecardComponent  implements OnInit {
   selectedVehicleId: number | null = null;
   imagePreview: string | ArrayBuffer | null = null;
   selectedFile: File | null = null;
+  // userId: number | null;
   
   constructor(private vehicleService: VehicleService, private http: HttpClient,
-    private cartService: CartService
+    private cartService: CartService ,private authService: AuthService
   ) {
     
     // Form for updating vehicle
@@ -59,6 +64,12 @@ export class VehiclecardComponent  implements OnInit {
 
   ngOnInit(): void {
     this.fetchVehicles();
+    this.authService.getUserId().subscribe({
+      next: (data: number | null) => {
+        console.log(" this.userId",  this.userId);
+        this.userId = data;
+      },
+    });
     // this.updateModal = new bootstrap.Modal(document.getElementById('updateVehicleModal'));
     // this.addModal = new bootstrap.Modal(document.getElementById('addVehicleModal'));
   }
@@ -71,8 +82,8 @@ export class VehiclecardComponent  implements OnInit {
   }
 
   addTocart(vehicleId: number) {
-    const userId = 15; // Replace with actual logged-in user ID
-    this.cartService.addToCart(userId, vehicleId).subscribe({
+    if (!this.userId) return alert('User not logged in!');
+    this.cartService.addToCart(this.userId, vehicleId).subscribe({
       next: (response) => {
         console.log('Vehicle added to cart:', response);
         alert('Vehicle added to cart successfully!');
@@ -80,24 +91,26 @@ export class VehiclecardComponent  implements OnInit {
       error: (err) => {
         console.error('Error adding to cart:', err);
         alert('Failed to add vehicle to cart.');
-      },
+      }
     });
   }
-  openUpdateModal(vehicle: Vehicle) {
-    this.selectedVehicleId = vehicle.vehicle_id;
-    this.vehicleForm.setValue({
-      vehicleName: vehicle.vehicleName,
-      vehicleNumber: vehicle.vehicleNumber,
-      vehicleType: vehicle.vehicleType,
-      totalKm: vehicle.totalKm,
-      lastServiceKm: vehicle.lastServiceKm,
-      previousServiceAsPerKm: vehicle.previousServiceAsPerKm,
-      rentalPrice: vehicle.rentalPrice,
-      imageUrl: vehicle.imageUrl || ''
-    });
-    this.updateModal.show();
-  }
+}
+  
+  // openUpdateModal(vehicle: Vehicle) {
+  //   this.selectedVehicleId = vehicle.vehicle_id;
+  //   this.vehicleForm.setValue({
+  //     vehicleName: vehicle.vehicleName,
+  //     vehicleNumber: vehicle.vehicleNumber,
+  //     vehicleType: vehicle.vehicleType,
+  //     totalKm: vehicle.totalKm,
+  //     lastServiceKm: vehicle.lastServiceKm,
+  //     previousServiceAsPerKm: vehicle.previousServiceAsPerKm,
+  //     rentalPrice: vehicle.rentalPrice,
+  //     imageUrl: vehicle.imageUrl || ''
+  //   });
+  //   this.updateModal.show();
+  // }
 
   
-}
+
 

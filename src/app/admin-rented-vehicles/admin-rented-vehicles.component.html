@@ -1,0 +1,22 @@
+<app-admin-nav></app-admin-nav>
+<div class="container">
+  <h2>Rented Vehicles</h2>
+
+  <div class="card-container">
+    <div class="card" *ngFor="let rental of rentedVehicles">
+      <img [src]="rental.vehicle.imageUrl" alt="Vehicle Image" class="vehicle-image" *ngIf="rental.vehicle.imageUrl">
+      
+      <div class="card-content">
+        <h3>Vehicle ID: {{ rental.vehicle.vehicle_id }}</h3>
+        <p><strong>Vehicle Type:</strong> {{ rental.vehicle.vehicleType }}</p>
+        <p><strong>Rental ID:</strong> {{ rental.rentalId }}</p>
+        <p><strong>Renter ID:</strong> {{ rental.user.user_id }}</p>
+        <p><strong>Rental Start:</strong> {{ rental.rentalStart | date:'dd-MM-yyyy HH:mm' }}</p>
+        <p><strong>Rental End:</strong> {{ rental.rentalEnd | date:'dd-MM-yyyy HH:mm' }}</p>
+        <p><strong>Returned:</strong> <span [ngClass]="rental.returned ? 'returned' : 'not-returned'">
+          {{ rental.returned ? 'Yes' : 'No' }}
+        </span></p>
+      </div>
+    </div>
+  </div>
+</div>

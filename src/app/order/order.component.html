@@ -1,0 +1,40 @@
+<app-header></app-header>
+
+<div class="container">
+  <h2>My Rentals</h2>
+
+  <div class="card-container">
+    <div class="card" *ngFor="let rental of rentedVehicles">
+      <img [src]="rental.vehicle.imageUrl" alt="Vehicle Image" class="vehicle-image" *ngIf="rental.vehicle.imageUrl">
+      
+      <div class="card-content">
+        <h3>{{ rental.vehicle.vehicleName }} ({{ rental.vehicle.vehicleType }})</h3>
+        <p><strong>Rental ID:</strong> {{ rental.rentalId }}</p>
+        <p><strong>Vehicle ID:</strong> {{ rental.vehicle.vehicle_id }}</p>
+        <p><strong>Vehicle Number:</strong> {{ rental.vehicle.vehicleNumber }}</p>
+        <p><strong>Rental Start:</strong> {{ rental.rentalStart | date:'dd-MM-yyyy HH:mm' }}</p>
+        <p><strong>Rental End:</strong> {{ rental.rentalEnd | date:'dd-MM-yyyy HH:mm' }}</p>
+        <p><strong>Returned:</strong> 
+          <span [ngClass]="rental.returned ? 'returned' : 'not-returned'">
+            {{ rental.returned ? 'Yes' : 'No' }}
+          </span>
+        </p>
+
+        <!-- Show these buttons only if the vehicle is NOT returned -->
+        <div *ngIf="!rental.returned">
+          <input type="text" [(ngModel)]="rental.damageLabel" placeholder="Damage Description" class="input-field" />
+          <input type="number" [(ngModel)]="rental.kilometersDriven" placeholder="Kilometers Driven" class="input-field" />
+          
+          <button class="btn return" 
+                  (click)="returnVehicle(rental.rentalId, rental.vehicle.vehicle_id, rental.damageLabel, rental.kilometersDriven)">
+            Return Vehicle
+          </button>
+          
+          <button class="btn extend" (click)="extendRental(rental.rentalId)">
+            Extend Rental
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

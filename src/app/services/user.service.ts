@@ -5,7 +5,7 @@ import { Observable } from 'rxjs';
 
 export interface User {
   user_id: number;
-  user_name: string;
+  userName: string;
   email: string;
   license_Number: string;
   security_deposit: number;

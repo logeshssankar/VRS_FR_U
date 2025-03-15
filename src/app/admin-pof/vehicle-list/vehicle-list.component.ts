@@ -7,13 +7,14 @@ import { FormsModule, ReactiveFormsModule, FormGroup, FormControl, Validators } 
 import { catchError } from 'rxjs/operators';
 import { throwError } from 'rxjs';
 import { VehiclecardComponent } from "../../vehiclecard/vehiclecard.component";
+import { AdminNavComponent } from "../admin-nav/admin-nav.component";
 
 declare var bootstrap: any;
 
 @Component({
   selector: 'app-vehicle-list',
   standalone: true,
-  imports: [CommonModule, HttpClientModule, FormsModule, ReactiveFormsModule],
+  imports: [CommonModule, HttpClientModule, FormsModule, ReactiveFormsModule, AdminNavComponent],
   templateUrl: './vehicle-list.component.html',
   styleUrls: ['./vehicle-list.component.css'],
 })

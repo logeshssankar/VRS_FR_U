@@ -1,55 +1,63 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { BehaviorSubject, Observable } from 'rxjs';
+import { HttpClient, provideHttpClient } from '@angular/common/http';
+import { BehaviorSubject, map, Observable, of } from 'rxjs';
 import { Router } from '@angular/router';
+import { bootstrapApplication } from '@angular/platform-browser';
+import { AppComponent } from '../app.component';
 
 @Injectable({
   providedIn: 'root'
 })
+
+
 export class AuthService {
   private apiUrl = 'http://localhost:8080/User/signin';
+  private Url = 'http://localhost:8080/admin/login'; 
   private userIdSubject = new BehaviorSubject<number | null>(null);
+  // currentUsername!: string | null;
+  
 
-  constructor(private http: HttpClient, private router: Router) {
-    // Load stored user ID when the service initializes
-    const storedUser = localStorage.getItem('user');
-    if (storedUser) {
-      const user = JSON.parse(storedUser);
-      this.userIdSubject.next(user.userId);
-    }
+  constructor(private http: HttpClient) {}
+
+  loginadmin(adminName: string, password: string): Observable<any> {
+    return this.http.post(this.Url, { adminName, password }, { responseType: 'text' });
+  }
+  
+  
+  login(userName: string, password: string): Observable<any> {
+    return this.http.post<any>(`${this.apiUrl}`, { userName, password }).pipe(
+      map(response => {
+        if (response && response.user_id) {
+          localStorage.setItem('user_id', response.user_id);
+          this.userIdSubject.next(response.user_id);
+        }
+        return response;
+      })
+    );
   }
 
-  /** Login user and store ID */
-  login(username: string, password: string): Observable<any> {
-    return new Observable(observer => {
-      this.http.get<any>(`${this.apiUrl}/${username}/${password}`).subscribe({
-        next: (response) => {
-          if (response.userId) {
-            localStorage.setItem('user', JSON.stringify(response)); 
-            this.userIdSubject.next(response.userId); // Update subject
-          }
-          observer.next(response);
-          observer.complete();
-        },
-        error: (err) => observer.error(err),
-      });
-    });
-  }
+  // getCurrentUser(): string | null {
+  //   return this.currentUsername;  // Fetch username when needed
+  // }
 
-  /** Get User ID as Observable */
   getUserId(): Observable<number | null> {
+    const storedUserId = localStorage.getItem('user_id');
+    if (storedUserId) {
+      this.userIdSubject.next(Number(storedUserId));
+    }
     return this.userIdSubject.asObservable();
   }
 
-  /** Get User ID Directly (Synchronous) */
-  getUserIdSync(): number | null {
-    return this.userIdSubject.value;
-  }
 
-  /** Logout */
+  // getUserId(): Observable<number | null> {
+  //   return of(typeof window !== 'undefined' ? 
+  //     (localStorage.getItem('user_id') ? parseInt(localStorage.getItem('user_id')!, 10) : null) 
+  //     : null);
+  // }
+  
   logout() {
-    localStorage.removeItem('user');
+    console.log("logout-",localStorage.getItem('user_id'))
+    localStorage.removeItem('user_id');
     this.userIdSubject.next(null);
-    this.router.navigate(['/signin']);
   }
 }

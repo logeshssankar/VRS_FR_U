@@ -8,6 +8,7 @@ import { Vehicle } from '../interface/vehicle';
 })
 export class CartService {
   private apiUrl = 'http://localhost:8080/cart';
+  private rentalUrl = 'http://localhost:8080/rental';
 
   constructor(private http: HttpClient) {}
 
@@ -16,21 +17,24 @@ export class CartService {
   } 
 
   addToCart(userId: number, vehicleId: number): Observable<any> {
-    return this.http.post<any>(`${this.apiUrl}/add?userId=${userId}&vehicleId=${vehicleId}`, {}, { responseType: 'json' });
+    const params = new URLSearchParams();
+    params.append('userId', userId.toString());
+    params.append('vehicleId', vehicleId.toString());
+  
+    return this.http.post(`${this.apiUrl}/add?${params.toString()}`, {}, { responseType: 'json' });
   }
   
-  
-
   removeFromCart(cartId: number): Observable<any> {
     return this.http.delete(`${this.apiUrl}/remove/${cartId}`);
   }
+  
 
   clearCart(userId: number): Observable<any> {
     return this.http.delete(`${this.apiUrl}/clear/${userId}`);
   }
 
   rentVehicle(userId: number, vehicleId: number): Observable<any> {
-    return this.http.put(`${this.apiUrl}/rent/${userId}/${vehicleId}`, {}, { responseType: 'text' });
+    return this.http.post(`${this.rentalUrl}/rent/${userId}/${vehicleId}`, {}, { responseType: 'text' });
   }
   
 }
