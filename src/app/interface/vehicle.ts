@@ -1,5 +1,6 @@
 
 export interface Vehicle {
+cartId: number;
   id: number;
   vehicle: any;
 imageUrl: any;

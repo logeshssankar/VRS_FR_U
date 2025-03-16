@@ -7,20 +7,22 @@ import { AuthService } from '../services/auth.service';
 
 @Component({
   selector: 'app-order',
-  standalone: true, // Mark as standalone
-  imports: [CommonModule, FormsModule, HeaderComponent], // Correct order
+  standalone: true, 
+  imports: [CommonModule, FormsModule, HeaderComponent], 
   templateUrl: './order.component.html',
   styleUrls: ['./order.component.css']
 })
 
 export class OrderComponent implements OnInit{
-extendRental(arg0: any) {
-throw new Error('Method not implemented.');
-}
 
   rentedVehicles :any = [];
   
   userId: number | null = null;
+
+
+  selectedRental: any = null;
+  extendDays: number = 0; // Track the number of extended days
+  showExtendForm: boolean = false;
 
   constructor(private rentalService: RentalService, private authService: AuthService) {}
 
@@ -40,8 +42,8 @@ throw new Error('Method not implemented.');
       (data: any) => {
         this.rentedVehicles = data.map((rental: any) => ({
           ...rental,
-          damageLabel: '',         // Initialize damage label
-          kilometersDriven: 0      // Initialize kilometers driven
+          damageLabel: '',         
+          kilometersDriven: 0      
         }));
       },
       (error: any) => {
@@ -54,15 +56,59 @@ throw new Error('Method not implemented.');
       alert("Please enter valid damage details and kilometers driven.");
       return;
     }
-
+  
     this.rentalService.returnVehicle(rentalId, vehicleId, damageLabel, kilometersDriven).subscribe(
       (response: any) => {
-        alert("Vehicle returned successfully!");
-        this.fetchRentedVehicles(this.userId!); // Refresh the list after returning
+        // Handle both JSON and text responses
+        const message = typeof response === 'string' ? response : response?.message;
+        alert(message);
+        this.fetchRentedVehicles(this.userId!);
       },
       (error: any) => {
         console.error('Error returning vehicle:', error);
       }
     );
   }
+  
+
+
+  openExtendForm(rental: any): void {
+    this.selectedRental = { ...rental };
+    this.extendDays = 0; // Reset extend days
+    this.showExtendForm = true;
+  }
+
+  closeExtendForm(): void {
+    this.showExtendForm = false;
+    this.selectedRental = null;
+  }
+
+  extendRental(): void {
+    if (!this.selectedRental) return;
+  
+    if (this.extendDays >= 3) {
+      alert("Only three days allowed for extension.");
+      return;
+    }
+  
+    this.rentalService.extendRental(this.selectedRental.rentalId).subscribe(
+      (response: any) => {
+        alert(response.message);
+        
+        // Increment extend days
+        this.extendDays++;
+  
+        // Update return date dynamically
+        let currentReturnDate = new Date(this.selectedRental.rentalEnd);
+        currentReturnDate.setDate(currentReturnDate.getDate() + 1);
+        this.selectedRental.rentalEnd = currentReturnDate.toISOString().split('T')[0];
+  
+        this.fetchRentedVehicles(this.userId!);
+      },
+      (error: any) => {
+        console.error('Error extending rental:', error);
+      }
+    );
+  }
+  
 }

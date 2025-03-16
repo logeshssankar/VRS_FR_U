@@ -28,5 +28,11 @@ export class RentalService {
     return this.http.post(`${this.returnUrl}/${rentalId}/${vehicleId}`, {}, { params });
   }
   
+  extendRental(rentalId: number): Observable<any> {
+    return this.http.put(`http://localhost:8080/rental/extend/${rentalId}`, {}, { responseType: 'json' });
+  }
+  
+  
+  
 }  
 

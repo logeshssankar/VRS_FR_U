@@ -13,7 +13,7 @@
             <p class="card-text"><strong>Rental Price:</strong> ₹{{ vehicle.rentalPrice }}</p>
   
             <div class="buttons d-flex justify-content-between">
-              <button class="btn btn-danger" (click)="removeFromCart(vehicle.vehicle_id)">Remove from Cart</button>
+              <button class="btn btn-danger" (click)="removeFromCart(vehicle.cartId)">Remove from Cart</button>
               <button class="btn btn-success" (click)="rentNow(vehicle.vehicle_id)">Rent Now</button>
             </div>
           </div>

@@ -21,11 +21,11 @@ export class CartService {
     params.append('userId', userId.toString());
     params.append('vehicleId', vehicleId.toString());
   
-    return this.http.post(`${this.apiUrl}/add?${params.toString()}`, {}, { responseType: 'json' });
+    return this.http.post(`${this.apiUrl}/add?${params.toString()}`, {}, { responseType: 'text' });
   }
   
   removeFromCart(cartId: number): Observable<any> {
-    return this.http.delete(`${this.apiUrl}/remove/${cartId}`);
+    return this.http.delete(`${this.apiUrl}/remove/${cartId}`,{ responseType: 'json' });
   }
   
 

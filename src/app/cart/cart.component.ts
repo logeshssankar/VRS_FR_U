@@ -32,17 +32,35 @@ export class CartComponent implements OnInit {
     this.cartService.getCart(this.userId).subscribe({
       next: (cartData) => {
         console.log("Cart Data:", cartData);
-        this.cart = cartData.map(item => item.vehicle);
+        this.cart = cartData.map(item => ({
+          ...item.vehicle,   // Keep vehicle properties
+          cartId: item.id    // Include the cart ID
+        }));
       },
       error: (err) => console.error("Error fetching cart:", err)
     });
   }
 
   removeFromCart(cartId: number) {
-    this.cartService.removeFromCart(cartId).subscribe(() => {
-      this.cart = this.cart.filter(v => v.id !== cartId); // ✅ Remove using cartId
+    this.cartService.removeFromCart(cartId).subscribe({
+      next: (response:string) => {
+        console.log("Remove Response:", response); // ✅ Log the full JSON response
+        this.cart = this.cart.filter(v => v.cartId !== cartId); // ✅ Correct filtering
+  
+        // ✅ Handle JSON response message
+        
+        alert(response);
+  
+        // ✅ Refresh the cart after removing an item
+        this.fetchCart();
+      },
+      error: (err) => {
+        console.error("Error removing item from cart:", err);
+        alert("Failed to remove item from cart.");
+      }
     });
   }
+  
   
 
   rentNow(vehicleId: number) {
@@ -61,7 +79,7 @@ export class CartComponent implements OnInit {
           // ✅ Find the cart item by vehicleId and remove it
           const cartItem = this.cart.find(v => v.vehicle_id === vehicleId);
           if (cartItem) {
-            this.removeFromCart(cartItem.id);  // ✅ Pass cart ID, not vehicle ID
+            this.removeFromCart(cartItem.cartId);  // ✅ Pass cart ID, not vehicle ID
           }
         } else {
           alert(response);
