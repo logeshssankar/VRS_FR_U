@@ -1,34 +1,32 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-header',
-  imports: [CommonModule],
+  imports: [CommonModule, FormsModule],
   templateUrl: './header.component.html',
-  styleUrl: './header.component.css'
+  styleUrls: ['./header.component.css']  // Fixed typo 'styleUrl' to 'styleUrls'
 })
 export class HeaderComponent implements OnInit {
   user: any = null;
-  authService: any;
+  username: string | null = null;
 
-  constructor(private router: Router) {}
+  constructor(private router: Router, private authService: AuthService) {}
 
   ngOnInit() {
-    this.user = JSON.parse(localStorage.getItem('user_id')!);
+    this.username = this.authService.getCurrentUsername(); // Fetch the username
+    const storedUser = localStorage.getItem('user_id');
+    if (storedUser) {
+      this.user = JSON.parse(storedUser);
+    }
   }
 
   logout() {
-    console.log("logout-",localStorage.getItem('user_id'))
-    localStorage.removeItem('user_id');
-    this.user = null;
-    this.router.navigate(['/signIn']);
+    this.authService.logout();  // Using AuthService's logout method
+    alert('Logged out successfully!');
+    this.router.navigate(['/signIn']);  // Navigate to sign-in page
   }
-
-  // logout() {
-  //   this.authService.logout();
-  //   alert('Logged out successfully!');
-  //   window.location.reload(); // Refresh to reflect logout
-  // }
-  
 }

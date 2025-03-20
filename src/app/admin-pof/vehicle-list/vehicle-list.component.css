@@ -1,88 +1,102 @@
-.container {
+body {
+    background-color: #e48100;
+  }
+  
+  .container {
     max-width: 1200px;
     margin: auto;
-    padding: 20px;
-    /* background: #f8f1e4; */
-    border-radius: 15px;
-}
-
-.vehicle-card {
-    background: #fdf6e3;
-    border-radius: 20px;
-    box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.2);
-    overflow: hidden;
-    padding: 15px;
-    text-align: center;
+  }
+  
+  .vehicle-card {
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     transition: transform 0.3s ease-in-out;
-}
-
-.vehicle-card:hover {
+    margin-bottom: 20px;
+  }
+  
+  .vehicle-card:hover {
     transform: scale(1.02);
-}
+  }
+  
+  .vehicle-img {
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+  }
+  
+  .card-body {
+    padding: 15px;
+    background: white;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+  }
 
-.vehicle-card img {
-    width: 100%;
-    height: auto;
-    border-radius: 15px;
-    border: 3px solid #aaa;
-    padding: 5px;
-    background: #fff;
-}
 
-.card-body {
-    text-align: center;
-    padding: 20px;
-}
-
-.card-title {
-    font-size: 1.8rem;
+  .available {
+    color: white;
+    /* background-color: green; */
+    color: #118b50;
+    padding: 5px 10px;
+    border-radius: 5px;
     font-weight: bold;
-    color: #000;
-    /* font-family: 'Brush Script MT', cursive; */
-}
-
-.card-text {
-    font-size: 1.2rem;
-    color: #000;
+  }
+  
+  .not-available {
+    color: white;
+    /* background-color: red; */
+    color: #C82333;
+    padding: 5px 10px;
+    border-radius: 5px;
     font-weight: bold;
-    /* font-family: 'Brush Script MT', cursive; */
-    text-align: left;
-    margin: 5px 0;
-}
-
-.buttons {
+  }
+  
+  
+  .buttons {
     display: flex;
-    justify-content: space-evenly;
+    justify-content: center; /* Center the buttons horizontally */
+    gap: 15px; /* Space between buttons */
     margin-top: 15px;
-}
-
-.update-btn,
-.delete-btn {
-    padding: 10px 20px;
+  }
+  
+  .buttons .btn {
+    font-size: 16px; /* Increase button text size */
+    padding: 10px 20px; /* Make buttons slightly bigger */
+    border-radius: 9px;
+  }
+  
+  .buttons .btn-primary {
+    background-color: #ffc518;
     border: none;
-    border-radius: 30px;
-    cursor: pointer;
-    font-size: 1.2rem;
-    font-weight: bold;
-    font-family: 'Brush Script MT', cursive;
-    transition: background 0.3s;
-}
-
-.update-btn {
-    background-color: #1d8840;
+    color: black;
+  }
+  
+  .buttons .btn-primary:hover {
+    background-color: #E0A800;
+  }
+  
+  .buttons .btn-danger {
+    background-color: #DC3545;
+    border: none;
+  }
+  
+  .buttons .btn-danger:hover {
+    background-color: #C82333;
+  }
+  
+  
+  /* Add Vehicle Button */
+  .add-vehicle-btn {
+    display: block;
+    margin: 30px auto;
+    background-color: #118b50;
+    border: none;
+    padding: 10px 20px;
+    font-size: 18px;
     color: white;
-}
-
-.update-btn:hover {
-    background-color: #14682e;
-}
-
-.delete-btn {
-    background-color: #d90429;
-    color: white;
-}
-
-.delete-btn:hover {
-    background-color: #a7031e;
-}
-    
+    border-radius: 5px;
+    text-align: center;
+  }
+  
+  .add-vehicle-btn:hover {
+    background-color: #118b50;
+  }
+  

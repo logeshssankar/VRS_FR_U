@@ -46,16 +46,25 @@
   </div>
 
  <!-- Rental Extension Popup -->
-<div *ngIf="showExtendForm" class="popup">
-  <div class="popup-content">
-    <h3>Extend Rental</h3>
-    <p><strong>Vehicle:</strong> {{ selectedRental?.vehicle.vehicleName }}</p>
-    <p><strong>Vehicle ID:</strong> {{ selectedRental?.vehicle.vehicle_id }}</p>
-    <p><strong>Current Return Date:</strong> {{ selectedRental?.rentalEnd | date:'dd-MM-yyyy' }}</p>
-    <p><strong>Extended Days:</strong> {{ extendDays }} / 3</p>
+<div *ngIf="showExtendForm" class="popup-overlay">
+  <div class="popup">
+    <div class="popup-header">
+      <h3>Extend Rental</h3>
+      <button class="close-btn" (click)="closeExtendForm()">×</button>
+    </div>
 
-    <button (click)="extendRental()">Extend Date</button>
-    <button (click)="closeExtendForm()">Close</button>
+    <div class="popup-body">
+      <p><strong>Vehicle:</strong> {{ selectedRental?.vehicle.vehicleName }}</p>
+      <p><strong>Vehicle ID:</strong> {{ selectedRental?.vehicle.vehicle_id }}</p>
+      <p><strong>Current Return Date:</strong> {{ selectedRental?.rentalEnd | date:'dd-MM-yyyy' }}</p>
+      <p><strong>Extended Days:</strong> {{ extendDays }} / 3</p>
+
+      <div class="popup-buttons">
+        <button class="btn btn-success" (click)="extendRental()">Extend Date</button>
+        <button class="btn btn-danger" (click)="closeExtendForm()">Close</button>
+      </div>
+    </div>
   </div>
 </div>
+
 

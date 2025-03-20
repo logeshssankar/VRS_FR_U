@@ -54,17 +54,10 @@ export class UserListComponent implements OnInit {
       });
     }
   }
-  openUpdateModal(user: User) {
+  openUpdateModal(user: any) {
     this.selectedUser = user;
-    this.updateForm.patchValue({
-      user_id: user.user_id || null,
-      userName: user.userName || '',
-      email: user.email || '',
-      license_Number: user.license_Number || '',
-      security_deposit: user.security_deposit || '',
-    });
-    console.log("Selected User: ", user);
-    console.log("Form Values Before Update: ", this.updateForm.value);
+    this.updateForm.patchValue(user);
+    document.getElementById("updateModal")!.style.display = "flex";
   }
     
   updateUser() {
@@ -89,8 +82,11 @@ export class UserListComponent implements OnInit {
       },
     });
   }
+  closeModal() {
+    document.getElementById("updateModal")!.style.display = "none";
+  }
 }
-  
+
 
 //   ngOnInit() {
 //     this.userService.getUser().subscribe((data) => { // ✅ Corrected method call

@@ -4,6 +4,7 @@ import { Vehicle } from '../interface/vehicle';
 import { CommonModule } from '@angular/common';
 import { AuthService } from '../services/auth.service';
 import { HeaderComponent } from "../CommonComponents/header/header.component";
+import { FooterComponent } from "../CommonComponents/footer/footer.component";
 
 @Component({
   selector: 'app-cart',

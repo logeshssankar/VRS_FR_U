@@ -24,7 +24,7 @@ export class SigninComponent {
     this.authService.login(this.username, this.password).subscribe({
       next: (response: any) => {
         console.log('Signin Success:', response);
-        this.router.navigate(['/user-dashboard']);
+        this.router.navigate(['/userdashboard']);
       },
       error: (err: any) => {
         console.error('Signin Failed:', err);

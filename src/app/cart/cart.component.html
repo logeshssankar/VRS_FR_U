@@ -10,7 +10,14 @@
             <h5 class="card-title">{{ vehicle.vehicleName }}</h5>
             <p class="card-text"><strong>Vehicle ID:</strong> {{ vehicle.vehicle_id }}</p>
             <p class="card-text"><strong>Type:</strong> {{ vehicle.vehicleType }}</p>
-            <p class="card-text"><strong>Rental Price:</strong> ₹{{ vehicle.rentalPrice }}</p>
+            <p class="card-text">
+              <strong>Availability:</strong>
+              <span 
+                [ngClass]="{'available': vehicle.availability, 'not-available': !vehicle.availability}">
+               {{ vehicle.availability ? 'Yes' : 'No' }}
+              </span>
+            </p>            
+            <p class="card-text"><strong>Rental Price:</strong> ₹{{ vehicle.rentalPrice }}/Day</p>
   
             <div class="buttons d-flex justify-content-between">
               <button class="btn btn-danger" (click)="removeFromCart(vehicle.cartId)">Remove from Cart</button>
@@ -21,4 +28,6 @@
       </div>
     </div>
   </div>
-  
+
+  <!-- <app-footer></app-footer>
+   -->

@@ -15,7 +15,7 @@ export class VehicleService {
 
   constructor(private http: HttpClient) {}
 
-  getVehicles(): Observable<Vehicle[]> {
+  getVehicles(): Observable<any> {
     return this.http.get<Vehicle[]>(this.apiUrl);
   }
 

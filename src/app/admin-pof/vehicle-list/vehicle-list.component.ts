@@ -19,7 +19,7 @@ declare var bootstrap: any;
   styleUrls: ['./vehicle-list.component.css'],
 })
 export class VehicleListComponent implements OnInit {
-  vehicles: Vehicle[] = [];
+  vehicles:any;
   updateModal: any;
   addModal: any;
   vehicleForm: FormGroup;
@@ -67,6 +67,8 @@ export class VehicleListComponent implements OnInit {
     });
   }
 
+  
+
   openUpdateModal(vehicle: Vehicle) {
     this.selectedVehicleId = vehicle.vehicle_id;
     this.vehicleForm.setValue({
@@ -111,10 +113,11 @@ export class VehicleListComponent implements OnInit {
   updateVehicleData(vehicle: any) {
     this.vehicleService.updateVehicle(vehicle.vehicle_id, vehicle).subscribe(() => {
       alert('Vehicle updated successfully!');
-      this.fetchVehicles();
+      this.fetchVehicles(); // ✅ Fetch latest vehicle data after update
       this.updateModal.hide();
     });
   }
+  
 
   deleteVehicle(id: number) {
     if (confirm('Are you sure you want to delete this vehicle?')) {

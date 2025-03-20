@@ -32,6 +32,13 @@ export class VehiclecardComponent  implements OnInit {
   imagePreview: string | ArrayBuffer | null = null;
   selectedFile: File | null = null;
   // userId: number | null;
+
+  filteredVehicles = [...this.vehicles];
+  searchQuery: string = '';
+  vehicleType: string = 'all';
+  availability: string = 'all';
+  minPrice: number = 0;
+  maxPrice: number = 10000;
   
   constructor(private vehicleService: VehicleService, private http: HttpClient,
     private cartService: CartService ,private authService: AuthService
@@ -74,12 +81,34 @@ export class VehiclecardComponent  implements OnInit {
     // this.addModal = new bootstrap.Modal(document.getElementById('addVehicleModal'));
   }
 
+  // fetchVehicles(): void {
+  //   this.vehicleService.getVehicles().subscribe({
+  //     next: (data) => (this.vehicles = data),
+  //     error: (err) => console.error('Error fetching vehicles', err),
+  //   });
+  // }
+
+
+  // fetchVehicles(): void {
+  //   this.vehicleService.getVehicles().subscribe({
+  //     next: (data) => {
+  //       this.vehicles = data;
+  //       this.filteredVehicles = [...this.vehicles]; // Ensure filteredVehicles is initialized
+  //     },
+  //     error: (err) => console.error('Error fetching vehicles', err),
+  //   });
+  // }
+  
   fetchVehicles(): void {
     this.vehicleService.getVehicles().subscribe({
-      next: (data) => (this.vehicles = data),
+      next: (data) => {
+        this.vehicles = data;
+        this.filteredVehicles = [...data]; // Store the full list for filtering
+      },
       error: (err) => console.error('Error fetching vehicles', err),
     });
   }
+  
 
   addTocart(vehicleId: number) {
     if (!this.userId) return alert('User not logged in!');
@@ -94,7 +123,41 @@ export class VehiclecardComponent  implements OnInit {
       }
     });
   }
-}
+
+  // applyFilter() {
+  //   console.log("Filtering with:", this.searchQuery, this.vehicleType, this.availability, this.minPrice, this.maxPrice);
+  //   this.vehicles = [...this.vehicle];
+  //   this.vehicles = this.vehicles.filter(vehicle => {
+  //     const matchesSearch = this.searchQuery === '' || vehicle.vehicleName.toLowerCase().includes(this.searchQuery.toLowerCase());
+  //     const matchesType = this.vehicleType === 'all' || vehicle.vehicleType.toLowerCase() === this.vehicleType.toLowerCase();
+  //     const matchesAvailability = this.availability === 'all' || (this.availability === 'available' && vehicle.availability) || (this.availability === 'not-available' && !vehicle.availability);
+  //     const matchesPrice = vehicle.rentalPrice >= this.minPrice && vehicle.rentalPrice <= this.maxPrice;
+  //     return matchesSearch && matchesType && matchesAvailability && matchesPrice;
+  //   });
+
+  applyFilter() {
+    console.log("Filtering with:", this.searchQuery, this.vehicleType, this.availability, this.minPrice, this.maxPrice);
+    
+    // Start filtering from the original list
+    this.filteredVehicles = this.vehicles.filter(vehicle => {
+      const matchesSearch = !this.searchQuery || vehicle.vehicleName.toLowerCase().includes(this.searchQuery.toLowerCase());
+      const matchesType = this.vehicleType === 'all' || vehicle.vehicleType.toLowerCase() === this.vehicleType.toLowerCase();
+      const matchesAvailability = this.availability === 'all' || 
+        (this.availability === 'available' && vehicle.availability) || 
+        (this.availability === 'not-available' && !vehicle.availability);
+      const matchesPrice = vehicle.rentalPrice >= this.minPrice && vehicle.rentalPrice <= this.maxPrice;
+      
+      return matchesSearch && matchesType && matchesAvailability && matchesPrice;
+    });
+  
+    // If all filters are reset, show all vehicles
+    if (!this.searchQuery && this.vehicleType === 'all' && this.availability === 'all' && this.minPrice === 0 && this.maxPrice === 10000) {
+      this.filteredVehicles = [...this.vehicles]; // Reset to full list
+    }
+  }
+  
+  
+
   
   // openUpdateModal(vehicle: Vehicle) {
   //   this.selectedVehicleId = vehicle.vehicle_id;
@@ -110,7 +173,7 @@ export class VehiclecardComponent  implements OnInit {
   //   });
   //   this.updateModal.show();
   // }
-
+}
   
 
 

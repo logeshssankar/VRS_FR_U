@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { HeaderComponent } from "../CommonComponents/header/header.component";
 import { RentalService } from '../services/rental.service';
 import { CommonModule } from '@angular/common';
@@ -24,7 +24,7 @@ export class OrderComponent implements OnInit{
   extendDays: number = 0; // Track the number of extended days
   showExtendForm: boolean = false;
 
-  constructor(private rentalService: RentalService, private authService: AuthService) {}
+  constructor(private rentalService: RentalService, private authService: AuthService,private cdRef: ChangeDetectorRef) {}
 
   ngOnInit(): void {
     this.authService.getUserId().subscribe((id) => {
@@ -73,15 +73,19 @@ export class OrderComponent implements OnInit{
 
 
   openExtendForm(rental: any): void {
+    console.log("Opening popup for:", rental.vehicle.vehicleName);  // ✅ Debugging
     this.selectedRental = { ...rental };
-    this.extendDays = 0; // Reset extend days
+    this.extendDays = 0;
     this.showExtendForm = true;
+    this.cdRef.detectChanges(); // ✅ Force UI update
   }
-
+  
   closeExtendForm(): void {
     this.showExtendForm = false;
     this.selectedRental = null;
+    this.cdRef.detectChanges();  // ✅ Force UI update
   }
+  
 
   extendRental(): void {
     if (!this.selectedRental) return;

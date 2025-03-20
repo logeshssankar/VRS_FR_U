@@ -25,7 +25,7 @@ export class RentalService {
 
   returnVehicle(rentalId: number, vehicleId: number, damageLabel: string, kilometersDriven: number): Observable<any> {
     const params = { damageLabel, kilometersDriven };
-    return this.http.post(`${this.returnUrl}/${rentalId}/${vehicleId}`, {}, { params });
+    return this.http.post(`${this.returnUrl}/${rentalId}/${vehicleId}`, {}, { params, responseType:'text' });
   }
   
   extendRental(rentalId: number): Observable<any> {
