@@ -27,7 +27,7 @@ export class AdminComponent {
       response => {
         this.message = 'Login successful!';
         alert(this.message);
-        window.location.href = '/admin-dashboard';  
+        window.location.href = '/admindashboard';  
       },
       error => {
         console.log(error);

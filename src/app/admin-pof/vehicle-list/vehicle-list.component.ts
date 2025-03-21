@@ -28,6 +28,12 @@ export class VehicleListComponent implements OnInit {
   imagePreview: string | ArrayBuffer | null = null;
   selectedFile: File | null = null;
 
+  
+  filteredVehicles :any;
+  searchQuery: string = '';
+  vehicleType: string = 'all';
+  availability: string = 'all';
+
   constructor(private vehicleService: VehicleService, private http: HttpClient) {
     // Form for updating vehicle
     this.vehicleForm = new FormGroup({
@@ -62,11 +68,13 @@ export class VehicleListComponent implements OnInit {
 
   fetchVehicles(): void {
     this.vehicleService.getVehicles().subscribe({
-      next: (data) => (this.vehicles = data),
+      next: (data) => {
+        this.vehicles = data;
+        this.filteredVehicles = [...data]; // Store the full list for filtering
+      },
       error: (err) => console.error('Error fetching vehicles', err),
     });
   }
-
   
 
   openUpdateModal(vehicle: Vehicle) {
@@ -167,6 +175,28 @@ export class VehicleListComponent implements OnInit {
       reader.readAsDataURL(file);
     }
   }
+
+  
+  applyFilter() {
+    console.log("Filtering with:", this.searchQuery, this.vehicleType, this.availability);
+    
+    // Start filtering from the original list
+    this.filteredVehicles = this.vehicles.filter((vehicle: { vehicleName: string; vehicleType: string; availability: any; }) => {
+      const matchesSearch = !this.searchQuery || vehicle.vehicleName.toLowerCase().includes(this.searchQuery.toLowerCase());
+      const matchesType = this.vehicleType === 'all' || vehicle.vehicleType.toLowerCase() === this.vehicleType.toLowerCase();
+      const matchesAvailability = this.availability === 'all' || 
+        (this.availability === 'available' && vehicle.availability) || 
+        (this.availability === 'not-available' && !vehicle.availability);
+      
+      return matchesSearch && matchesType && matchesAvailability;
+    });
+  
+    // If all filters are reset, show all vehicles
+    if (!this.searchQuery && this.vehicleType === 'all' && this.availability === 'all') {
+      this.filteredVehicles = [...this.vehicles]; // Reset to full list
+    }
+  }
+  
 
   uploadImage(file: File) {
     const formData = new FormData();

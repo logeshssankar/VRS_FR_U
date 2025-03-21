@@ -9,7 +9,7 @@
         <div class="collapse navbar-collapse" id="navbarSupportedContent">
             <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                 <li class="nav-item">
-                    <a class="nav-link active" aria-current="page" href="/admin-dashboard">Home</a>
+                    <a class="nav-link active" aria-current="page" href="/admindashboard">Home</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="/about">About</a>
@@ -31,13 +31,21 @@
                     </ul>
                 </li>
             </ul>
+
+            <!-- Admin Label & Logout Button -->
+            <div class="d-flex align-items-center">
+                <span class="navbar-text me-3 fw-bold">Admin</span>
+                <a href="/admin" class="btn btn-outline-danger">Logout</a>
+            </div>
+        </div>
+    </div>
   
             <!-- Search Form -->
-            <form class="d-flex" role="search">
+            <!-- <form class="d-flex" role="search">
                 <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
                 <button class="btn btn-outline-success" type="submit">Search</button>
             </form>
-  
+   -->
             <!-- Sign-in & Sign-up Links -->
             <!-- <ul class="navbar-nav ms-2 mb-2 mb-lg-0">
                 <li class="nav-item">
@@ -49,8 +57,7 @@
                     <a class="nav-link" href="/signUp">Sign up</a>
                 </li>
             </ul> -->
-        </div>
-    </div>
+   
     <div class="dropdown">
       <button class="hamburger-btn">
           <span></span>
@@ -58,7 +65,7 @@
           <span></span>
       </button>
       <ul class="dropdown-menu">
-          <li><a href="/admin">Admin</a></li>
+          <!-- <li><a href="/admin">Admin</a></li> -->
           <li><a href="/vehiclelist">Vehicle</a></li>
           <li><a href="/userlist">User</a></li>
       </ul>

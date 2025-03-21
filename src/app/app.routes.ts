@@ -35,7 +35,7 @@ export const routes: Routes = [
     {path: 'admin',component:AdminComponent},
     { path: 'userlist',component:UserListComponent},
     { path:'signIn',component:SigninComponent},
-    { path:'admin-dashboard',component:AdminDashboardComponent},
+    { path:'admindashboard',component:AdminDashboardComponent},
     { path:'cart',component:CartComponent},
     { path:'userdashboard',component:UserDashboardComponent},
     { path:'vehiclecard',component:VehiclecardComponent},

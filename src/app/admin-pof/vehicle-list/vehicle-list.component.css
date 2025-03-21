@@ -5,6 +5,7 @@ body {
   .container {
     max-width: 1200px;
     margin: auto;
+    margin-top: 50px;
   }
   
   .vehicle-card {
@@ -12,6 +13,7 @@ body {
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     transition: transform 0.3s ease-in-out;
     margin-bottom: 20px;
+    margin-top: 50px;
   }
   
   .vehicle-card:hover {
@@ -99,4 +101,41 @@ body {
   .add-vehicle-btn:hover {
     background-color: #118b50;
   }
+
+  /* Search Bar Container */
+  .search-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    position: absolute;
+    right: 12px; /* Adjust based on placement */
+    top: 64.5px; /* Adjust based on placement */
+}
+
+/* Search Input */
+.search-input {
+  width: 200px;
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 16px;
+  outline: none;
+}
+
+/* Search Button */
+.search-button {
+  padding: 8px 16px;
+  background-color: #2e7d32; /* Green button */
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+/* Search Button Hover Effect */
+.search-button:hover {
+  background-color: #1b5e20;
+}
+
   
