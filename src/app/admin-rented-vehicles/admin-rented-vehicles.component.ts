@@ -2,12 +2,12 @@ import { Component, OnInit } from '@angular/core';
 import { RentalService } from '../services/rental.service';
 import { Vehicle } from '../interface/vehicle';
 import { CommonModule } from '@angular/common';
-import { AdminNavComponent } from "../admin-pof/admin-nav/admin-nav.component"; // ✅ Import this for *ngIf and *ngFor
+import { AdminNavComponent } from "../admin-pof/admin-nav/admin-nav.component"; 
 
 @Component({
   selector: 'app-admin-rented-vehicles',
-  standalone: true, // ✅ Ensure it's a standalone component
-  imports: [CommonModule, AdminNavComponent], // ✅ Add CommonModule for *ngIf and *ngFor
+  standalone: true, 
+  imports: [CommonModule, AdminNavComponent], 
   templateUrl: './admin-rented-vehicles.component.html',
   styleUrls: ['./admin-rented-vehicles.component.css']
 })

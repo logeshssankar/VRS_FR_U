@@ -1,52 +1,58 @@
 <app-admin-nav></app-admin-nav>
-<h2 style="text-align: center;">User Details</h2>
-<div class="user-container">
-  <div *ngFor="let user of users" class="profile-card">
-    <div class="profile-image-section">
-      <!-- <img 
-        [src]="'public/Imgs/user_logo.png'" 
-        (error)="setDefaultImage($event)" 
-        class="profile-image"
-      /> -->
-      <p class="user-id">User ID: {{ user.user_id }}</p>
-    </div>
+<section class="bg">
+  <section class="h2">
+    <h2>User Details</h2>
+  </section>
+  <div class="user-container">
+    <div *ngFor="let user of users" class="profile-card">
+      <div class="profile-image-section">
+        <p class="user-id">User ID: {{ user.user_id }}</p>
+      </div>
 
-    <div class="profile-details">
-      <p><strong>User Name:</strong> {{ user?.userName || 'N/A' }}</p>
-      <p><strong>Email:</strong> {{ user.email }}</p>
-      <p><strong>License Number:</strong> {{ user.license_Number }}</p>
-      <p><strong>Security Deposit:</strong> {{ user.security_deposit }}</p>
+      <div class="profile-details">
+        <p><strong>User Name:</strong> {{ user?.userName || "N/A" }}</p>
+        <p><strong>Email:</strong> {{ user.email }}</p>
+        <p><strong>License Number:</strong> {{ user.license_Number }}</p>
+        <p><strong>Security Deposit:</strong> {{ user.security_deposit }}</p>
 
-      <div class="buttons">
-        <button class="delete-btn" (click)="deleteUser(user.user_id)">DELETE</button>
-        <button class="update-btn" (click)="openUpdateModal(user)">UPDATE</button>
+        <div class="buttons">
+          <button class="delete-btn" (click)="deleteUser(user.user_id)">
+            DELETE
+          </button>
+          <button class="update-btn" (click)="openUpdateModal(user)">
+            UPDATE
+          </button>
+        </div>
       </div>
     </div>
   </div>
-</div>
 
-<!-- UPDATE FORM -->
-<div *ngIf="selectedUser">
- <!-- UPDATE USER POPUP -->
-<div id="updateModal" class="modal">
-  <div class="modal-content">
-    <button class="close-btn" (click)="closeModal()">✖</button>
-    <h3>Update User</h3>
-    <form [formGroup]="updateForm">
-      <label>User Name:</label>
-      <input type="text" formControlName="userName" />
+  <div *ngIf="selectedUser">
+    <div id="updateModal" class="modal">
+      <div class="modal-content">
+        <button class="close-btn" (click)="closeModal()">✖</button>
+        <h3>Update User</h3>
+        <form [formGroup]="updateForm">
+          <label>User Name:</label>
+          <input type="text" formControlName="userName" />
 
-      <label>Email:</label>
-      <input type="email" formControlName="email" />
+          <label>Email:</label>
+          <input type="email" formControlName="email" />
 
-      <label>License Number:</label>
-      <input type="text" formControlName="license_Number" />
+          <label>License Number:</label>
+          <input type="text" formControlName="license_Number" />
 
-      <label>Security Deposit:</label>
-      <input type="number" formControlName="security_deposit" />
+          <label>Security Deposit:</label>
+          <input type="number" formControlName="security_deposit" />
 
-      <button type="button" class="save-btn" (click)="updateUser()">Save Changes</button>
-      <button type="button" class="cancel-btn" (click)="closeModal()">Cancel</button>
-    </form>
+          <button type="button" class="save-btn" (click)="updateUser()">
+            Save Changes
+          </button>
+          <button type="button" class="cancel-btn" (click)="closeModal()">
+            Cancel
+          </button>
+        </form>
+      </div>
+    </div>
   </div>
-</div>
+</section>

@@ -8,7 +8,6 @@ import { SignupComponent } from './components/signup/signup.component';
 import { SigninComponent } from './components/signin/signin.component';
 import { VehiclecardComponent } from "./vehiclecard/vehiclecard.component";
 
-// import { SignupComponent } from './components/signup/signup.component';
 
 
 @Component({
@@ -22,9 +21,8 @@ export class AppComponent  {
   isLoginPage = false;
 
   constructor(private router: Router) {
-    // Listen for route changes
     this.router.events.subscribe(() => {
-      this.isLoginPage = this.router.url.includes('/login'); // Adjust the URL path accordingly
+      this.isLoginPage = this.router.url.includes('/login');
     });
   }
 }

@@ -1,12 +1,17 @@
 import { Component, OnInit } from '@angular/core';
 import { UserService, User } from '../../services/user.service';
 import { CommonModule } from '@angular/common';
-import { FormsModule, ReactiveFormsModule, FormGroup, FormControl } from '@angular/forms';
-import { AdminNavComponent } from "../admin-nav/admin-nav.component";
+import {
+  FormsModule,
+  ReactiveFormsModule,
+  FormGroup,
+  FormControl,
+} from '@angular/forms';
+import { AdminNavComponent } from '../admin-nav/admin-nav.component';
 
 @Component({
   selector: 'app-user-list',
-  standalone:true,
+  standalone: true,
   imports: [CommonModule, FormsModule, ReactiveFormsModule, AdminNavComponent],
   templateUrl: './user-list.component.html',
   styleUrls: ['./user-list.component.css'],
@@ -14,7 +19,7 @@ import { AdminNavComponent } from "../admin-nav/admin-nav.component";
 export class UserListComponent implements OnInit {
   users: User[] = [];
   updateForm: FormGroup;
-  selectedUser: User | null=null;
+  selectedUser: User | null = null;
 
   constructor(private userService: UserService) {
     this.updateForm = new FormGroup({
@@ -24,7 +29,7 @@ export class UserListComponent implements OnInit {
       license_Number: new FormControl(''),
       security_deposit: new FormControl(''),
     });
-  } 
+  }
   ngOnInit() {
     this.fetchUsers();
   }
@@ -33,8 +38,6 @@ export class UserListComponent implements OnInit {
       this.users = data;
     });
   }
-
-
 
   setDefaultImage(event: Event) {
     (event.target as HTMLImageElement).src = 'public/Imgs/user_logo.png';
@@ -47,7 +50,7 @@ export class UserListComponent implements OnInit {
           alert('User deleted successfully!');
           this.fetchUsers();
         },
-        error: (err:any) => {
+        error: (err: any) => {
           console.error('Error deleting user:', err);
           alert('Failed to delete user.');
         },
@@ -57,13 +60,13 @@ export class UserListComponent implements OnInit {
   openUpdateModal(user: any) {
     this.selectedUser = user;
     this.updateForm.patchValue(user);
-    document.getElementById("updateModal")!.style.display = "flex";
+    document.getElementById('updateModal')!.style.display = 'flex';
   }
-    
+
   updateUser() {
     if (!this.selectedUser) {
       alert('No user selected for update.');
-      console.log("Updated User Data: ",this.updateUser);
+      console.log('Updated User Data: ', this.updateUser);
       return;
     }
 
@@ -72,25 +75,17 @@ export class UserListComponent implements OnInit {
     this.userService.updateUser(updatedUser).subscribe({
       next: () => {
         alert('User updated successfully!');
-        this.fetchUsers();  // ✅ Refresh user list
+        this.fetchUsers();
         this.selectedUser = null;
       },
-    
-      error: (err:any) => {
+
+      error: (err: any) => {
         console.error('Error updating user:', err);
         alert('Failed to update user.');
       },
     });
   }
   closeModal() {
-    document.getElementById("updateModal")!.style.display = "none";
+    document.getElementById('updateModal')!.style.display = 'none';
   }
 }
-
-
-//   ngOnInit() {
-//     this.userService.getUser().subscribe((data) => { // ✅ Corrected method call
-//       this.users = data;
-//     });
-//   }
-// }

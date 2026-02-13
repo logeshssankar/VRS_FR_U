@@ -9,18 +9,21 @@ import { AuthService } from '../../services/auth.service';
   templateUrl: './signIn.component.html',
   styleUrls: ['./signIn.component.css'],
   imports: [FormsModule, CommonModule],
-  standalone: true
+  standalone: true,
 })
 export class SigninComponent {
   username: string = '';
   password: string = '';
 
-  constructor(private authService: AuthService, private router: Router) {}
+  constructor(
+    private authService: AuthService,
+    private router: Router,
+  ) {}
 
   onSignin() {
     console.log('Username:', this.username);
     console.log('Password:', this.password);
-  
+
     this.authService.login(this.username, this.password).subscribe({
       next: (response: any) => {
         console.log('Signin Success:', response);
@@ -29,7 +32,7 @@ export class SigninComponent {
       error: (err: any) => {
         console.error('Signin Failed:', err);
         alert('Invalid Username or Password!');
-      }
+      },
     });
   }
-}  
+}

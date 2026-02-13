@@ -1,99 +1,99 @@
+body {
+  margin: 0;
+  padding: 0;
+}
+
 .all {
-    background: url('../../../public/Imgs/bg-3.jpg') no-repeat center center/cover;
-    position: relative;
-    z-index: 1;
+  background: url("../../../public/Imgs/bg-3.jpg") no-repeat center center;
+  background-size: cover;
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+  z-index: 1;
 }
 
-/* Wrapper to control scrolling region */
 .scroll-wrapper {
-    position: absolute;
-    top: 10%; /* Adjust based on placement */
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-around; /* Keeps spacing between lines and text */
+  position: absolute;
+  top: 10%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
 }
 
-/* Vertical Lines */
-.start-line, .end-line {
-    width: 0px;
-    height: 40px;
-    background-color: rgb(175, 175, 175);
-    position: relative;
-}
-
-/* Scrolling Text Container */
 .scroll-container {
-    width: 60%; /* Ensures text moves between lines */
-    overflow: hidden;
-    white-space: nowrap;
-    position: relative;
-    top: 320px;
+  width: 60%;
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative;
+  top: 320px;
 }
 
-/* Scrolling Text */
 .scroll-text {
-    display: flex;
-    font-size: 24px;
-    font-weight: bold;
-    color: white;
-    white-space: nowrap;
-    animation: scrollText 10s linear infinite;
-}
-
-/* Keyframe Animation - Ensures Seamless Loop */
-@keyframes scrollText {
-    from {
-        transform: translateX(100%);
-    }
-    to {
-        transform: translateX(-100%);
-    }
+  display: flex;
+  font-size: 24px;
+  font-weight: bold;
+  color: white;
+  white-space: nowrap;
+  align-items: center;
+  justify-content: center;
+    text-shadow:
+    -1px -1px 0 #118b50,
+    1px -1px 0 #118b50,
+    -1px 1px 0 #118b50,
+    1px 1px 0 #118b50;
 }
 
 .app-header {
-    position: relative;
-    z-index: 2; /* Ensure it's above the background */
+  position: relative;
+  z-index: 2;
 }
 
 .a2 {
-    position: relative;
-    width: 100%;
-    height: calc(81.2vh); /* Adjust height if navbar height is different */
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 1;
-    margin-top: 60px; /* Adjust according to navbar height */
+  position: relative;
+  width: 100%;
+  height: calc(81.2vh);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1;
+  margin-top: 60px;
 }
 
 .spin-button {
-    display: inline-block;
-    font-size: 20px;
-    font-weight: bold;
-    color: white;  /* Default text color */
-    text-decoration: none;
-    background: linear-gradient(45deg, #ff416c, #ff4b2b);
-    padding: 12px 24px;
-    border-radius: 30px;
-    cursor: pointer;
-    transition: transform 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
-    text-align: center;
-    position: absolute;
-    left: 50%;
-    top: 43%;
-    transform: translate(-50%, -50%);
-    z-index: 2;
+  display: inline-block;
+  font-size: 20px;
+  font-weight: bold;
+  color: white;
+  border: 2px solid #118b50;
+  text-decoration: none;
+  background-color: #118b50;
+  padding: 12px 24px;
+  border-radius: 30px;
+  cursor: pointer;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    color 0.3s ease;
+  text-align: center;
+  position: absolute;
+  left: 50%;
+  top: 43%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
 }
 
-/* Hover effect */
+.spin-button a {
+  color: white;
+  text-decoration: none;
+}
+
 .spin-button:hover {
-    transform: translate(-50%, -50%) rotate(10deg) scale(1.1);
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-    color: blue;  /* Change text color to blue on hover */
+  transform: translate(-50%, -50%) rotate(10deg) scale(1.1);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  color: #118b50;
 }
 
-/* Click effect */
 .spin-button:active {
-    transform: translate(-50%, -50%) rotate(-5deg) scale(0.95);
+  transform: translate(-50%, -50%) rotate(-5deg) scale(0.95);
 }

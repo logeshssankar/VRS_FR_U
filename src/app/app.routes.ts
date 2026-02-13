@@ -41,6 +41,5 @@ export const routes: Routes = [
     { path:'vehiclecard',component:VehiclecardComponent},
     { path:'rented-vehicles',component:AdminRentedVehiclesComponent},
     { path:'order',component:OrderComponent},
-    // { path:'search',component:SearchResultsComponent}
-   
+    
 ];

@@ -14,8 +14,4 @@ export class UserDashboardComponent {
   username: string | null = null;
 
   constructor(private authService: AuthService) {}
-
-  // ngOnInit() {
-  //   this.username = this.authService.getCurrentUser();
-  // }
 }

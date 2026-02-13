@@ -1,16 +1,21 @@
 <app-header></app-header>
 
-<!-- Search Bar -->
 <div class="search-container">
-  <input type="text" [(ngModel)]="searchQuery" placeholder="Search" class="search-input" (input)="applyFilter()">
+  <input
+    type="text"
+    [(ngModel)]="searchQuery"
+    placeholder="Search"
+    class="search-input"
+    (input)="applyFilter()"
+  />
   <button class="search-button" (click)="applyFilter()">Search</button>
 </div>
 
-<!-- Filter Section -->
 <div class="filter-container">
   <select [(ngModel)]="vehicleType" (change)="applyFilter()">
     <option value="all">All Types</option>
     <option value="Car">Car</option>
+    <option value="Bike">Bike</option>
     <option value="Electric Bike">Electric Bike</option>
   </select>
 
@@ -21,46 +26,76 @@
   </select>
 
   <label>Price Range:</label>
-  <input type="number" [(ngModel)]="minPrice" (input)="applyFilter()" placeholder="Min Price">
-  <input type="number" [(ngModel)]="maxPrice" (input)="applyFilter()" placeholder="Max Price">
+  <input
+    type="number"
+    [(ngModel)]="minPrice"
+    (input)="applyFilter()"
+    placeholder="Min Price"
+  />
+  <input
+    type="number"
+    [(ngModel)]="maxPrice"
+    (input)="applyFilter()"
+    placeholder="Max Price"
+  />
 </div>
 
-
 <section class="background">
-<div class="container mt-4">
+  <div class="container mt-4">
     <div class="row">
       <div *ngFor="let vehicle of filteredVehicles" class="col-md-4">
         <div class="card vehicle-card">
-          <img *ngIf="vehicle.imageUrl" [src]="vehicle.imageUrl" alt="User Image" class="card-img-top vehicle-img" style="width: 100%; height: 200px; object-fit: cover;" />
-          
+          <img
+            *ngIf="vehicle.imageUrl"
+            [src]="vehicle.imageUrl"
+            alt="User Image"
+            class="card-img-top vehicle-img"
+            style="width: 100%; height: 200px; object-fit: cover"
+          />
+
           <div class="card-body">
             <h5 class="card-title">{{ vehicle.vehicleName }}</h5>
-            <p class="card-text"><strong>Vehicle ID:</strong> {{ vehicle.vehicle_id }}</p>
-            <p class="card-text"><strong>Number:</strong> {{ vehicle.vehicleNumber }}</p>
-            <p class="card-text"><strong>Type:</strong> {{ vehicle.vehicleType }}</p>
+            <p class="card-text">
+              <strong>Vehicle ID:</strong> {{ vehicle.vehicle_id }}
+            </p>
+            <p class="card-text">
+              <strong>Number:</strong> {{ vehicle.vehicleNumber }}
+            </p>
+            <p class="card-text">
+              <strong>Type:</strong> {{ vehicle.vehicleType }}
+            </p>
             <p class="card-text">
               <strong>Availability:</strong>
-              <span 
-                [ngClass]="{'available': vehicle.availability, 'not-available': !vehicle.availability}">
-                {{ vehicle.availability ? 'Yes' : 'No' }}
+              <span
+                [ngClass]="{
+                  available: vehicle.availability,
+                  'not-available': !vehicle.availability,
+                }"
+              >
+                {{ vehicle.availability ? "Yes" : "No" }}
               </span>
             </p>
 
-            <p class="card-text"><strong>Rental Price:</strong> ₹{{ vehicle.rentalPrice }}/Day</p>
+            <p class="card-text">
+              <strong>Rental Price:</strong> ₹{{ vehicle.rentalPrice }}/Day
+            </p>
             <section class="add-to-cart">
-            <div class="buttons d-flex justify-content-between">
-              <button class="btn btn-primary" (click)="addTocart(vehicle.vehicle_id)">Add to Cart</button>
-            </div>
-          </section>
+              <div class="buttons d-flex justify-content-between">
+                <button
+                  class="btn btn-primary"
+                  (click)="addTocart(vehicle.vehicle_id)"
+                >
+                  Add to Cart
+                </button>
+              </div>
+            </section>
           </div>
         </div>
       </div>
     </div>
   </div>
+  <div *ngIf="filteredVehicles.length === 0" class="no-results">
+    <img src="../../assets/Imgs/59563768_9318688.jpg" alt="Not Found" width="250" />
+    <p>No vehicles found</p>
+  </div>
 </section>
-
- 
-  
-  
-  
-  

@@ -1,25 +1,37 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { VehicleService } from '../../services/vehicle.service';
 import { Vehicle } from '../../interface/vehicle';
 import { HttpClientModule, HttpClient } from '@angular/common/http';
-import { FormsModule, ReactiveFormsModule, FormGroup, FormControl, Validators } from '@angular/forms';
+import {
+  FormsModule,
+  ReactiveFormsModule,
+  FormGroup,
+  FormControl,
+  Validators,
+} from '@angular/forms';
 import { catchError } from 'rxjs/operators';
 import { throwError } from 'rxjs';
-import { VehiclecardComponent } from "../../vehiclecard/vehiclecard.component";
-import { AdminNavComponent } from "../admin-nav/admin-nav.component";
+import { VehiclecardComponent } from '../../vehiclecard/vehiclecard.component';
+import { AdminNavComponent } from '../admin-nav/admin-nav.component';
 
 declare var bootstrap: any;
 
 @Component({
   selector: 'app-vehicle-list',
   standalone: true,
-  imports: [CommonModule, HttpClientModule, FormsModule, ReactiveFormsModule, AdminNavComponent],
+  imports: [
+    CommonModule,
+    HttpClientModule,
+    FormsModule,
+    ReactiveFormsModule,
+    AdminNavComponent,
+  ],
   templateUrl: './vehicle-list.component.html',
   styleUrls: ['./vehicle-list.component.css'],
 })
 export class VehicleListComponent implements OnInit {
-  vehicles:any;
+  vehicles: any;
   updateModal: any;
   addModal: any;
   vehicleForm: FormGroup;
@@ -28,14 +40,16 @@ export class VehicleListComponent implements OnInit {
   imagePreview: string | ArrayBuffer | null = null;
   selectedFile: File | null = null;
 
-  
-  filteredVehicles :any;
+  filteredVehicles: any;
   searchQuery: string = '';
   vehicleType: string = 'all';
   availability: string = 'all';
 
-  constructor(private vehicleService: VehicleService, private http: HttpClient) {
-    // Form for updating vehicle
+  constructor(
+    private vehicleService: VehicleService,
+    private http: HttpClient,
+    private cdRef: ChangeDetectorRef,
+  ) {
     this.vehicleForm = new FormGroup({
       vehicleName: new FormControl('', Validators.required),
       vehicleNumber: new FormControl('', Validators.required),
@@ -44,10 +58,9 @@ export class VehicleListComponent implements OnInit {
       lastServiceKm: new FormControl(0, Validators.required),
       previousServiceAsPerKm: new FormControl(0, Validators.required),
       rentalPrice: new FormControl(0, Validators.required),
-      imageUrl: new FormControl('')
+      imageUrl: new FormControl(''),
     });
 
-    // Form for adding vehicle
     this.addVehicleForm = new FormGroup({
       vehicleName: new FormControl('', Validators.required),
       vehicleNumber: new FormControl('', Validators.required),
@@ -56,28 +69,31 @@ export class VehicleListComponent implements OnInit {
       lastServiceKm: new FormControl(0, Validators.required),
       previousServiceAsPerKm: new FormControl(0, Validators.required),
       rentalPrice: new FormControl(0, Validators.required),
-      imageUrl: new FormControl('')
+      imageUrl: new FormControl(''),
     });
   }
 
   ngOnInit(): void {
     this.fetchVehicles();
-    this.updateModal = new bootstrap.Modal(document.getElementById('updateVehicleModal'));
-    this.addModal = new bootstrap.Modal(document.getElementById('addVehicleModal'));
+    this.updateModal = new bootstrap.Modal(
+      document.getElementById('updateVehicleModal'),
+    );
+    this.addModal = new bootstrap.Modal(
+      document.getElementById('addVehicleModal'),
+    );
   }
 
   fetchVehicles(): void {
     this.vehicleService.getVehicles().subscribe({
       next: (data) => {
         this.vehicles = data;
-        this.filteredVehicles = [...data]; // Store the full list for filtering
+        this.filteredVehicles = [...data];
       },
       error: (err) => console.error('Error fetching vehicles', err),
     });
   }
-  
-
   openUpdateModal(vehicle: Vehicle) {
+    console.log('Opening update modal for vehicle:', vehicle);
     this.selectedVehicleId = vehicle.vehicle_id;
     this.vehicleForm.setValue({
       vehicleName: vehicle.vehicleName,
@@ -87,7 +103,7 @@ export class VehicleListComponent implements OnInit {
       lastServiceKm: vehicle.lastServiceKm,
       previousServiceAsPerKm: vehicle.previousServiceAsPerKm,
       rentalPrice: vehicle.rentalPrice,
-      imageUrl: vehicle.imageUrl || ''
+      imageUrl: vehicle.imageUrl || '',
     });
     this.updateModal.show();
   }
@@ -97,8 +113,11 @@ export class VehicleListComponent implements OnInit {
       alert('Error: No vehicle selected for update.');
       return;
     }
-    
-    const updatedVehicle = { ...this.vehicleForm.value, vehicle_id: this.selectedVehicleId };
+
+    const updatedVehicle = {
+      ...this.vehicleForm.value,
+      vehicle_id: this.selectedVehicleId,
+    };
 
     if (this.selectedFile) {
       this.uploadImage(this.selectedFile).subscribe(
@@ -111,7 +130,7 @@ export class VehicleListComponent implements OnInit {
         (error) => {
           console.error('Image Upload Error:', error);
           alert('Image upload failed!');
-        }
+        },
       );
     } else {
       this.updateVehicleData(updatedVehicle);
@@ -119,13 +138,14 @@ export class VehicleListComponent implements OnInit {
   }
 
   updateVehicleData(vehicle: any) {
-    this.vehicleService.updateVehicle(vehicle.vehicle_id, vehicle).subscribe(() => {
-      alert('Vehicle updated successfully!');
-      this.fetchVehicles(); // ✅ Fetch latest vehicle data after update
-      this.updateModal.hide();
-    });
+    this.vehicleService
+      .updateVehicle(vehicle.vehicle_id, vehicle)
+      .subscribe(() => {
+        alert('Vehicle updated successfully!');
+        this.fetchVehicles();
+        this.updateModal.hide();
+      });
   }
-  
 
   deleteVehicle(id: number) {
     if (confirm('Are you sure you want to delete this vehicle?')) {
@@ -149,7 +169,7 @@ export class VehicleListComponent implements OnInit {
         (error) => {
           console.error('Image Upload Error:', error);
           alert('Image upload failed!');
-        }
+        },
       );
     } else {
       this.saveVehicleData(newVehicle);
@@ -176,31 +196,57 @@ export class VehicleListComponent implements OnInit {
     }
   }
 
-  
   applyFilter() {
-    console.log("Filtering with:", this.searchQuery, this.vehicleType, this.availability);
-    
-    // Start filtering from the original list
-    this.filteredVehicles = this.vehicles.filter((vehicle: { vehicleName: string; vehicleType: string; availability: any; }) => {
-      const matchesSearch = !this.searchQuery || vehicle.vehicleName.toLowerCase().includes(this.searchQuery.toLowerCase());
-      const matchesType = this.vehicleType === 'all' || vehicle.vehicleType.toLowerCase() === this.vehicleType.toLowerCase();
-      const matchesAvailability = this.availability === 'all' || 
-        (this.availability === 'available' && vehicle.availability) || 
-        (this.availability === 'not-available' && !vehicle.availability);
-      
-      return matchesSearch && matchesType && matchesAvailability;
-    });
-  
-    // If all filters are reset, show all vehicles
-    if (!this.searchQuery && this.vehicleType === 'all' && this.availability === 'all') {
-      this.filteredVehicles = [...this.vehicles]; // Reset to full list
+    console.log(
+      'Filtering with:',
+      this.searchQuery,
+      this.vehicleType,
+      this.availability,
+    );
+
+    this.filteredVehicles = this.vehicles.filter(
+      (vehicle: {
+        vehicleName: string;
+        vehicleType: string;
+        availability: any;
+      }) => {
+        const matchesSearch =
+          !this.searchQuery ||
+          vehicle.vehicleName
+            .toLowerCase()
+            .includes(this.searchQuery.toLowerCase());
+        const matchesType =
+          this.vehicleType === 'all' ||
+          vehicle.vehicleType.toLowerCase() === this.vehicleType.toLowerCase();
+        const matchesAvailability =
+          this.availability === 'all' ||
+          (this.availability === 'available' && vehicle.availability) ||
+          (this.availability === 'not-available' && !vehicle.availability);
+
+        return matchesSearch && matchesType && matchesAvailability;
+      },
+    );
+
+    if (
+      !this.searchQuery &&
+      this.vehicleType === 'all' &&
+      this.availability === 'all'
+    ) {
+      this.filteredVehicles = [...this.vehicles];
     }
   }
-  
 
   uploadImage(file: File) {
     const formData = new FormData();
     formData.append('file', file);
-    return this.http.post<{ fileUrl?: string }>('http://localhost:8080/vehicle/upload', formData);
+    return this.http.post<{ fileUrl?: string }>(
+      'http://localhost:8080/vehicle/upload',
+      formData,
+    );
+  }
+   closeForm(): void {
+
+    this.selectedFile = null;
+    this.cdRef.detectChanges();
   }
 }

@@ -1,75 +1,64 @@
 <nav class="navbar navbar-expand-lg bg-body-tertiary">
-    <div class="container-fluid">
-        <a class="navbar-brand" href="#">Spinster</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" 
-            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-  
-        <div class="collapse navbar-collapse" id="navbarSupportedContent">
-            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                <li class="nav-item">
-                    <a class="nav-link active" aria-current="page" href="/admindashboard">Home</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="/about">About</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="/feedback">FeedBack</a>
-                </li>
-                
-                <!-- Dropdown Menu for Services -->
-                <li class="nav-item dropdown">
-                    <button class="btn btn-outline-success dropdown-toggle" type="button" id="servicesDropdown" 
-                        data-bs-toggle="dropdown" aria-expanded="false">
-                        Rented Vehicles
-                    </button>
-                    <ul class="dropdown-menu" aria-labelledby="servicesDropdown">
-                        <li><a href="/rented-vehicles">Rented</a></li>
-                        <!-- <li><a class="dropdown-item" href="/help">Help</a></li>
-                        <li><a class="dropdown-item" href="/contactus">Contact Us</a></li> -->
-                    </ul>
-                </li>
-            </ul>
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">Spinster</a>
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarSupportedContent"
+      aria-controls="navbarSupportedContent"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
 
-            <!-- Admin Label & Logout Button -->
-            <div class="d-flex align-items-center">
-                <span class="navbar-text me-3 fw-bold">Admin</span>
-                <a href="/admin" class="btn btn-outline-danger">Logout</a>
-            </div>
-        </div>
-    </div>
-  
-            <!-- Search Form -->
-            <!-- <form class="d-flex" role="search">
-                <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
-                <button class="btn btn-outline-success" type="submit">Search</button>
-            </form>
-   -->
-            <!-- Sign-in & Sign-up Links -->
-            <!-- <ul class="navbar-nav ms-2 mb-2 mb-lg-0">
-                <li class="nav-item">
-                    <a class="nav-link" href="/signIn">Sign in</a>
-                </li>
-            </ul>
-            <ul class="navbar-nav mx-1 mb-2 mb-lg-0">
-                <li class="nav-item">
-                    <a class="nav-link" href="/signUp">Sign up</a>
-                </li>
-            </ul> -->
-   
-    <div class="dropdown">
-      <button class="hamburger-btn">
-          <span></span>
-          <span></span>
-          <span></span>
-      </button>
-      <ul class="dropdown-menu">
-          <!-- <li><a href="/admin">Admin</a></li> -->
-          <li><a href="/vehiclelist">Vehicle</a></li>
-          <li><a href="/userlist">User</a></li>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="/admindashboard"
+            >Home</a
+          >
+        </li>
+        <!-- <li class="nav-item">
+          <a class="nav-link" href="/about">About</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/feedback">FeedBack</a>
+        </li> -->
+
+        <li class="nav-item dropdown">
+          <button
+            class="btn btn-outline-success dropdown-toggle"
+            type="button"
+            id="servicesDropdown"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            Rented Vehicles
+          </button>
+          <ul class="dropdown-menu" aria-labelledby="servicesDropdown">
+            <li><a href="/rented-vehicles">Rented</a></li>
+          </ul>
+        </li>
       </ul>
+
+      <div class="d-flex align-items-center">
+        <span class="navbar-text me-3 fw-bold">Admin</span>
+        <a href="/admin" class="btn btn-outline-danger">Logout</a>
+      </div>
+    </div>
   </div>
-  
-  </nav>
-  
+
+  <div class="dropdown">
+    <button class="hamburger-btn">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <ul class="dropdown-menu">
+      <li><a href="/vehiclelist">Vehicle</a></li>
+      <li><a href="/userlist">User</a></li>
+    </ul>
+  </div>
+</nav>

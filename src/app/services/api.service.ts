@@ -3,7 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
 @Injectable({
-  providedIn: 'root'  // No need to add in any module
+  providedIn: 'root' 
 })
 export class ApiService {
   constructor(private http: HttpClient) {}

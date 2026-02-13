@@ -11,7 +11,6 @@ export class VehicleService {
   private deleteUrl = 'http://localhost:8080/vehicle/delete'; 
   private updateUrl = 'http://localhost:8080/vehicle/update';
   private addUrl = 'http://localhost:8080/vehicle';
-  // private uploadImageUrl= 'http://localhost:8080/uploadImage';
 
   constructor(private http: HttpClient) {}
 
@@ -30,13 +29,4 @@ export class VehicleService {
   addVehicle(vehicle: Vehicle): Observable<Vehicle> {
     return this.http.post<Vehicle>(`${this.addUrl}/add`, vehicle);
   }
-  
-  // uploadImage(fileData: FormData) {
-  //   return this.http.post<string>(`${this.uploadImageUrl}`, fileData);
-  // }
-  
-
-  
-  
-  
 }

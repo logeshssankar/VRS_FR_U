@@ -8,16 +8,19 @@ import { AuthService } from '../../services/auth.service';
   selector: 'app-header',
   imports: [CommonModule, FormsModule],
   templateUrl: './header.component.html',
-  styleUrls: ['./header.component.css']  // Fixed typo 'styleUrl' to 'styleUrls'
+  styleUrls: ['./header.component.css'],
 })
 export class HeaderComponent implements OnInit {
   user: any = null;
   username: string | null = null;
 
-  constructor(private router: Router, private authService: AuthService) {}
+  constructor(
+    private router: Router,
+    private authService: AuthService,
+  ) {}
 
   ngOnInit() {
-    this.username = this.authService.getCurrentUsername(); // Fetch the username
+    this.username = this.authService.getCurrentUsername();
     const storedUser = localStorage.getItem('user_id');
     if (storedUser) {
       this.user = JSON.parse(storedUser);
@@ -25,8 +28,8 @@ export class HeaderComponent implements OnInit {
   }
 
   logout() {
-    this.authService.logout();  // Using AuthService's logout method
+    this.authService.logout();
     alert('Logged out successfully!');
-    this.router.navigate(['/signIn']);  // Navigate to sign-in page
+    this.router.navigate(['/signIn']);
   }
 }

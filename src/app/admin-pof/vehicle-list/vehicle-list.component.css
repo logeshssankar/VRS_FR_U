@@ -1,118 +1,133 @@
-body {
-    background-color: #e48100;
-  }
-  
-  .container {
-    max-width: 1200px;
-    margin: auto;
-    margin-top: 50px;
-  }
-  
-  .vehicle-card {
-    border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    transition: transform 0.3s ease-in-out;
-    margin-bottom: 20px;
-    margin-top: 50px;
-  }
-  
-  .vehicle-card:hover {
-    transform: scale(1.02);
-  }
-  
-  .vehicle-img {
-    border-top-left-radius: 10px;
-    border-top-right-radius: 10px;
-  }
-  
-  .card-body {
-    padding: 15px;
-    background: white;
-    border-bottom-left-radius: 10px;
-    border-bottom-right-radius: 10px;
-  }
-
-
-  .available {
-    color: white;
-    /* background-color: green; */
-    color: #118b50;
-    padding: 5px 10px;
-    border-radius: 5px;
-    font-weight: bold;
-  }
-  
-  .not-available {
-    color: white;
-    /* background-color: red; */
-    color: #C82333;
-    padding: 5px 10px;
-    border-radius: 5px;
-    font-weight: bold;
-  }
-  
-  
-  .buttons {
-    display: flex;
-    justify-content: center; /* Center the buttons horizontally */
-    gap: 15px; /* Space between buttons */
-    margin-top: 15px;
-  }
-  
-  .buttons .btn {
-    font-size: 16px; /* Increase button text size */
-    padding: 10px 20px; /* Make buttons slightly bigger */
-    border-radius: 9px;
-  }
-  
-  .buttons .btn-primary {
-    background-color: #ffc518;
-    border: none;
-    color: black;
-  }
-  
-  .buttons .btn-primary:hover {
-    background-color: #E0A800;
-  }
-  
-  .buttons .btn-danger {
-    background-color: #DC3545;
-    border: none;
-  }
-  
-  .buttons .btn-danger:hover {
-    background-color: #C82333;
-  }
-  
-  
-  /* Add Vehicle Button */
-  .add-vehicle-btn {
-    display: block;
-    margin: 30px auto;
-    background-color: #118b50;
-    border: none;
-    padding: 10px 20px;
-    font-size: 18px;
-    color: white;
-    border-radius: 5px;
-    text-align: center;
-  }
-  
-  .add-vehicle-btn:hover {
-    background-color: #118b50;
-  }
-
-  /* Search Bar Container */
-  .search-container {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    position: absolute;
-    right: 12px; /* Adjust based on placement */
-    top: 64.5px; /* Adjust based on placement */
+body{
+  margin: 0;
+  padding: 0;
 }
 
-/* Search Input */
+.title {
+font-family: "Georgia", serif;
+  text-decoration: underline;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+  color: #118b50;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 10px;
+  font-size: 24px;
+  font-weight: bold;
+  margin: 10px auto;
+  letter-spacing: 1px;
+  text-align: center;
+  width: fit-content;
+}
+
+.title h2 {
+  margin: 0;
+}
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+  margin-top: 50px;
+}
+
+.vehicle-card {
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease-in-out;
+  margin-bottom: 20px;
+  margin-top: 50px;
+}
+
+.vehicle-card:hover {
+  transform: scale(1.02);
+}
+
+.vehicle-img {
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+}
+
+.card-body {
+  padding: 15px;
+  background: white;
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+}
+
+.available {
+  color: white;
+  color: #118b50;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+.not-available {
+  color: white;
+
+  color: #c82333;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.buttons .btn {
+  font-size: 16px;
+  padding: 10px 20px;
+  border-radius: 9px;
+}
+
+.buttons .btn-primary {
+  background-color: #ffc518;
+  border: none;
+  color: black;
+}
+
+.buttons .btn-primary:hover {
+  background-color: #e0a800;
+}
+
+.buttons .btn-danger {
+  background-color: #dc3545;
+  border: none;
+}
+
+.buttons .btn-danger:hover {
+  background-color: #c82333;
+}
+
+.add-vehicle-btn {
+  display: block;
+  margin: 30px auto;
+  background-color: #118b50;
+  border: none;
+  padding: 10px 20px;
+  font-size: 18px;
+  color: white;
+  border-radius: 5px;
+  text-align: center;
+}
+
+.add-vehicle-btn:hover {
+  background-color: #118b50;
+}
+
+.search-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: absolute;
+  right: 12px;
+  top: 64.5px;
+}
+
 .search-input {
   width: 200px;
   padding: 8px 12px;
@@ -122,10 +137,9 @@ body {
   outline: none;
 }
 
-/* Search Button */
 .search-button {
   padding: 8px 16px;
-  background-color: #2e7d32; /* Green button */
+  background-color: #2e7d32;
   color: white;
   border: none;
   border-radius: 5px;
@@ -133,9 +147,39 @@ body {
   font-size: 16px;
 }
 
-/* Search Button Hover Effect */
 .search-button:hover {
   background-color: #1b5e20;
 }
 
-  
+.filter-container {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+}
+
+.filter-container select,
+.filter-container input {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.filter-container select:focus{
+  outline: none;
+  border-color: #118b50;
+}
+
+.filter-container input:focus{
+  outline: none;
+  border-color: #118b50;
+}
+
+.no-results {
+  text-align: center;
+  margin-top: 30px;
+  color: gray;
+}
+
+.no-results img {
+  opacity: 0.8;
+}

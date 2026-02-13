@@ -1,20 +1,79 @@
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f2efe7;
+  color: #333;
+}
+
 .about-section {
-    color: black; /* Change text color to black */
-    background: url('../../../../public/Imgs/car8.jpg') no-repeat center center/cover;
-    text-align: center;
-    padding: 60px 20px; /* Add padding to make it more readable */
+  background: linear-gradient(135deg, #118b50, #0d6a3d);
+  color: white;
+  text-align: center;
+  padding: 60px 20px;
 }
 
-.content-section-1{
-    text-align: center;
-    color: black;
-    background: white; /* Ensure background is white for readability */
-    padding: 20px;
+.about-section h1 {
+  font-size: 40px;
+  margin-bottom: 10px;
 }
 
-.content-section-{
-    text-align: justify;
-    color: black;
-    background: white; /* Ensure background is white for readability */
+.about-section p {
+  max-width: 750px;
+  margin: auto;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.content-section-1,
+.content-section-2,
+.content-section-3 {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 30px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.content-section-1 h4,
+.content-section-2 h4,
+.content-section-3 h4 {
+  color: #0d6a3d;
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.content-section-1 p,
+.content-section-2 p {
+  line-height: 1.7;
+  font-size: 16px;
+}
+
+.content-section-3 ul {
+  padding-left: 20px;
+}
+
+.content-section-3 li {
+  margin-bottom: 10px;
+  font-size: 16px;
+}
+
+.content-section-1:hover,
+.content-section-2:hover,
+.content-section-3:hover {
+  transform: translateY(-5px);
+  transition: 0.3s ease;
+}
+
+@media (max-width: 768px) {
+  .about-section h1 {
+    font-size: 30px;
+  }
+
+  .content-section-1,
+  .content-section-2,
+  .content-section-3 {
+    margin: 20px;
     padding: 20px;
+  }
 }

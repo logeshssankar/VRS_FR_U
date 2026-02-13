@@ -1,132 +1,129 @@
-/* 🌟 Background Color */
 .body {
-    background-color: #FDFAF6;
-    min-height: 100vh;
-    padding: 20px 0;
+  min-height: 100vh;
+  padding: 20px 0;
 }
 
-/* 📦 Container Styling */
 .container {
-    max-width: 1200px;
-    margin: auto;
-    padding: 20px;
+  max-width: 1200px;
+  margin: auto;
+  padding: 20px;
 }
 
-/* 🛒 Cart Title */
 h2 {
-    text-align: center;
-    font-size: 28px;
-    font-weight: bold;
-    color: #333;
-    margin-bottom: 20px;
+  font-family: "Georgia", serif;
+  text-decoration: underline;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+  color: #118b50;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 10px;
+  font-size: 24px;
+  font-weight: bold;
+  margin: 0 auto;
+  letter-spacing: 1px;
+  text-align: center;
+  width: fit-content;
 }
 
-/* 🚗 Vehicle Card */
 .vehicle-card {
-    width: 320px;
-    background: white;
-    border-radius: 15px;
-    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.2);
-    padding: 15px;
-    text-align: center;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    margin: 20px auto;
+  width: 320px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.1);
+  padding: 15px;
+  text-align: left;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+  margin: 43px auto;
 }
 
 .vehicle-card:hover {
-    transform: scale(1.05);
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+  transform: scale(1.05);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
 }
 
-/* 🏞 Vehicle Image */
 .vehicle-img {
-    width: 100%;
-    height: 180px;
-    object-fit: cover;
-    border-radius: 10px;
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 10px;
 }
 
-/* 📜 Vehicle Details */
 .card-title {
-    font-size: 22px;
-    color: #333;
-    font-weight: bold;
-    margin-top: 10px;
+  font-size: 22px;
+  color: #333;
+  font-weight: bold;
+  margin-top: 10px;
 }
 
 .card-text {
-    font-size: 16px;
-    color: #2e2e2e;
+  font-size: 16px;
+  color: #2e2e2e;
 }
 
-/* 💰 Rental Price Highlight */
 .card-text strong {
-    font-size: 18px;
-    color: #118b50;
+  font-size: 18px;
+  color: #118b50;
 }
 
-/* 🎯 Buttons Container */
 .buttons {
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-    margin-top: 15px;
-    flex-wrap: nowrap;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 15px;
+  flex-wrap: nowrap;
 }
 
 .available {
-    color: white;
-    /* background-color: green; */
-    color: rgb(20, 20, 255);
-    padding: 5px 10px;
-    border-radius: 5px;
-    font-weight: bold;
-  }
-  
-  .not-available {
-    color: white;
-    /* background-color: red; */
-    color: #C82333;
-    padding: 5px 10px;
-    border-radius: 5px;
-    font-weight: bold;
-  }
+  color: white;
+  color: rgb(20, 20, 255);
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-weight: bold;
+}
 
-/* ❌ Remove from Cart Button */
+.not-available {
+  color: white;
+  color: #c82333;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-weight: bold;
+}
+
 .btn-danger {
-    background: linear-gradient(45deg, rgb(180, 29, 29) #d32f2f);
-    color: white;
-    white-space: nowrap; 
-    font-size: 16px;
-    font-weight: bold;
-    padding: 8px 7px;
-    border-radius: 12px;
-    border: none;
-    cursor: pointer;
-    transition: all 0.3s ease;
-
+  background: linear-gradient(45deg, rgb(180, 29, 29) #d32f2f);
+  color: white;
+  white-space: nowrap;
+  font-size: 16px;
+  font-weight: bold;
+  padding: 8px 7px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
 }
 
 .btn-danger:hover {
-    background: linear-gradient(45deg, #d32f2f, #b71c1c);
-    transform: scale(1.05);
+  background: linear-gradient(45deg, #d32f2f, #b71c1c);
+  transform: scale(1.05);
 }
 
-/* ✅ Rent Now Button */
 .btn-success {
-    background: linear-gradient(45deg, #118b50, #16aa62);
-    color: white;
-    font-size: 16px;
-    white-space: nowrap;
-    font-weight: bold;
-    padding: 8px 7px;
-    border-radius: 12px;
-    border: none;
-    cursor: pointer;
-    transition: all 0.3s ease;
+  background: linear-gradient(45deg, #118b50, #16aa62);
+  color: white;
+  font-size: 16px;
+  white-space: nowrap;
+  font-weight: bold;
+  padding: 8px 7px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
 }
 
 .btn-success:hover {
-    background: linear-gradient(45deg, #118b50, #2e7d32);
-    transform: scale(1.05);
+  background: linear-gradient(45deg, #118b50, #2e7d32);
+  transform: scale(1.05);
 }

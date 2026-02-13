@@ -1,5 +1,3 @@
-
-
 import { Component } from '@angular/core';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
@@ -10,8 +8,8 @@ import { AuthService } from '../../services/auth.service';
   selector: 'app-admin-login',
   templateUrl: './admin.component.html',
   styleUrls: ['./admin.component.css'],
-  imports: [FormsModule,CommonModule,HttpClientModule],
-  standalone: true
+  imports: [FormsModule, CommonModule, HttpClientModule],
+  standalone: true,
 })
 export class AdminComponent {
   adminName: string = '';
@@ -24,16 +22,16 @@ export class AdminComponent {
     console.log(this.adminName);
     console.log(this.password);
     this.adminAuthService.loginadmin(this.adminName, this.password).subscribe(
-      response => {
+      (response) => {
         this.message = 'Login successful!';
         alert(this.message);
-        window.location.href = '/admindashboard';  
+        window.location.href = '/admindashboard';
       },
-      error => {
+      (error) => {
         console.log(error);
         this.message = 'Invalid credentials';
         alert(this.message);
-      }
+      },
     );
   }
 }

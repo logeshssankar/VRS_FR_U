@@ -1,176 +1,170 @@
-/* 🌟 Set Background Color for Entire Page */
 .background {
-    background-color: #FDFAF6;
-    min-height: 100vh;
-    padding: 20px 0;
+  min-height: 100vh;
+  height: 100%;
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  z-index: 1;
 }
 
-/* 🚗 Vehicle Card Design */
 .vehicle-card {
-    width: 320px;
-    background: white;
-    border-radius: 15px;
-    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.2);
-    padding: 15px;
-    text-align: center;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    margin: 20px auto;
+  width: 320px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.2);
+  padding: 15px;
+  text-align: left;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+  margin: 20px auto;
+  white-space: nowrap;
 }
 
 .available {
-    color: white;
-    /* background-color: green; */
-    color: rgb(20, 20, 255);
-    padding: 5px 10px;
-    border-radius: 5px;
-    font-weight: bold;
-  }
-  
-  .not-available {
-    color: white;
-    /* background-color: red; */
-    color: #C82333;
-    padding: 5px 10px;
-    border-radius: 5px;
-    font-weight: bold;
-  }
+  color: white;
+  color: rgb(20, 20, 255);
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+.not-available {
+  color: white;
+  color: #c82333;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-weight: bold;
+}
 
 .vehicle-card:hover {
-    transform: scale(1.05);
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+  transform: scale(1.05);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
 }
 
-/* 🏞 Vehicle Image */
 .vehicle-img {
-    width: 100%;
-    height: 180px;
-    object-fit: cover;
-    border-radius: 10px;
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 10px;
 }
 
-/* 📜 Vehicle Details */
 .card-title {
-    font-size: 22px;
-    color: #333;
-    font-weight: bold;
-    margin-top: 10px;
+  font-size: 22px;
+  color: #333;
+  font-weight: bold;
+  margin-top: 10px;
+  text-decoration:underline 2px;
 }
 
 .card-text {
-    font-size: 16px;
-    color: #2e2e2e;
+  font-size: 16px;
+  color: #2e2e2e;
 }
 
-/* 💰 Highlight Rental Price */
 .card-text strong {
-    font-size: 18px;
-    color: #118b50;
+  font-size: 18px;
+  color: #118b50;
 }
 
-/* 🛒 Center and Style the Add to Cart Button */
 .add-to-cart {
-    display: flex;
-    justify-content: center;
-    margin-top: 15px;
+  display: flex;
+  justify-content: center;
+  margin-top: 15px;
 }
 
 .add-to-cart .btn {
-    background: linear-gradient(45deg, #118b50, #16aa62); /* Red gradient */
-    color: white;
-    font-size: 18px;
-    font-weight: bold;
-    padding: 12px 25px;
-    border-radius: 30px;
-    border: none;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    width: auto;
+  background: linear-gradient(45deg, #118b50, #16aa62);
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  padding: 12px 25px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: auto;
 }
 
 .add-to-cart .btn:hover {
-    background: linear-gradient(45deg, #118b50, #16aa62);
-    transform: scale(1.05);
+  background: linear-gradient(45deg, #118b50, #16aa62);
+  transform: scale(1.05);
 }
-/* Search Bar Container */
+
 .search-container {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    position: absolute;
-    right: 12px; /* Adjust based on placement */
-    top: 64.5px; /* Adjust based on placement */
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: absolute;
+  right: 12px;
+  top: 64.5px;
 }
 
-/* Search Input */
 .search-input {
-    width: 200px;
-    padding: 8px 12px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    font-size: 16px;
-    outline: none;
+  width: 200px;
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 16px;
+  outline: none;
 }
 
-/* Search Button */
 .search-button {
-    padding: 8px 16px;
-    background-color: #118b50;/* Green button */
-    color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    font-size: 16px;
+  padding: 8px 16px;
+  background-color: #118b50;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
 }
 
-/* Search Button Hover Effect */
 .search-button:hover {
-    background-color:#107e49;;
+  background-color: #107e49;
 }
 
-/* Search & Filter Styling */
-/* .search-container {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 10px;
-  } */
-  
-  /* .search-input {
-    width: 200px;
-    padding: 8px 12px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-  } */
-  
-  /* .search-button {
-    padding: 8px 16px;
-    background-color: #2e7d32;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-  } */
-  
-  /* .search-button:hover {
-    background-color: #1b5e20;
-  } */
-  
-  .filter-container {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 20px;
-  }
-  
-  .filter-container select,
-  .filter-container input {
-    padding: 8px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-  }
-  
-  .vehicle-card {
-    border-radius: 8px;
-    box-shadow: 2px 4px 8px rgba(0, 0, 0, 0.1);
-  }
-  
 
+.filter-container {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  margin-top: 10px;
+  margin-left: 12px;
+}
+
+.filter-container select,
+.filter-container input {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.filter-container select:focus{
+  outline: none;
+  border-color: #118b50;
+}
+
+.filter-container input:focus{
+  outline: none;
+  border-color: #118b50;
+}
+
+label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vehicle-card {
+  border-radius: 8px;
+  box-shadow: 2px 4px 8px rgba(0, 0, 0, 0.1);
+}
+.no-results {
+  text-align: center;
+  margin-top: 30px;
+  color: gray;
+}
+
+.no-results img {
+  opacity: 0.8;
+}
